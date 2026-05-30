@@ -73,6 +73,9 @@ def _series_window(
 
 def apply_level_shift(frame: pd.DataFrame, spec: ShockSpec) -> pd.DataFrame:
     work = frame.sort_values(["series_id", "date"]).copy()
+    # Demand may be int64 (e.g. aggregated M5 sums); shocks add fractional
+    # values, and pandas 3.0 refuses a lossy int<-float assignment. Cast up front.
+    work["demand"] = work["demand"].astype(float)
     parts: list[pd.DataFrame] = []
     for _, group in work.groupby("series_id", sort=False):
         group = group.copy().reset_index(drop=True)
@@ -88,6 +91,9 @@ def apply_level_shift(frame: pd.DataFrame, spec: ShockSpec) -> pd.DataFrame:
 def apply_variance_shift(frame: pd.DataFrame, spec: ShockSpec) -> pd.DataFrame:
     rng = np.random.default_rng(spec.seed)
     work = frame.sort_values(["series_id", "date"]).copy()
+    # Demand may be int64 (e.g. aggregated M5 sums); shocks add fractional
+    # values, and pandas 3.0 refuses a lossy int<-float assignment. Cast up front.
+    work["demand"] = work["demand"].astype(float)
     parts: list[pd.DataFrame] = []
     for _, group in work.groupby("series_id", sort=False):
         group = group.copy().reset_index(drop=True)
@@ -108,6 +114,9 @@ def apply_variance_shift(frame: pd.DataFrame, spec: ShockSpec) -> pd.DataFrame:
 def apply_promo_spike(frame: pd.DataFrame, spec: ShockSpec) -> pd.DataFrame:
     rng = np.random.default_rng(spec.seed)
     work = frame.sort_values(["series_id", "date"]).copy()
+    # Demand may be int64 (e.g. aggregated M5 sums); shocks add fractional
+    # values, and pandas 3.0 refuses a lossy int<-float assignment. Cast up front.
+    work["demand"] = work["demand"].astype(float)
     parts: list[pd.DataFrame] = []
     for _, group in work.groupby("series_id", sort=False):
         group = group.copy().reset_index(drop=True)
@@ -126,6 +135,9 @@ def apply_promo_spike(frame: pd.DataFrame, spec: ShockSpec) -> pd.DataFrame:
 
 def apply_supply_shock(frame: pd.DataFrame, spec: ShockSpec) -> pd.DataFrame:
     work = frame.sort_values(["series_id", "date"]).copy()
+    # Demand may be int64 (e.g. aggregated M5 sums); shocks add fractional
+    # values, and pandas 3.0 refuses a lossy int<-float assignment. Cast up front.
+    work["demand"] = work["demand"].astype(float)
     parts: list[pd.DataFrame] = []
     fraction = spec.zero_fraction if spec.zero_fraction is not None else spec.magnitude
     fraction = float(min(max(fraction, 0.0), 1.0))
@@ -142,6 +154,9 @@ def apply_supply_shock(frame: pd.DataFrame, spec: ShockSpec) -> pd.DataFrame:
 
 def apply_trend_break(frame: pd.DataFrame, spec: ShockSpec) -> pd.DataFrame:
     work = frame.sort_values(["series_id", "date"]).copy()
+    # Demand may be int64 (e.g. aggregated M5 sums); shocks add fractional
+    # values, and pandas 3.0 refuses a lossy int<-float assignment. Cast up front.
+    work["demand"] = work["demand"].astype(float)
     parts: list[pd.DataFrame] = []
     for _, group in work.groupby("series_id", sort=False):
         group = group.copy().reset_index(drop=True)
@@ -190,6 +205,7 @@ def apply_shock_to_window(
     """
     window = list(window_dates)
     out = frame.sort_values(["series_id", "date"]).copy()
+    out["demand"] = out["demand"].astype(float)  # allow fractional shocks on int demand
     if not window:
         return out
     k = max(1, int(np.ceil(len(window) * spec.duration_fraction)))

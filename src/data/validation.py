@@ -5,19 +5,22 @@ from pathlib import Path
 import pandas as pd
 
 
+# Only these three are mandatory in the unified long format. The static
+# identifiers (dept_id / cat_id / store_id / state_id / item_id) are OPTIONAL:
+# which ones are present depends on the M5 aggregation level (e.g. cat_store has
+# no dept_id, store has neither dept_id nor cat_id). FeatureBuilder, hierarchy
+# building and segmentation all probe for these columns defensively.
 REQUIRED_COLUMNS = {
     "series_id",
     "date",
     "demand",
-    "dept_id",
-    "cat_id",
-    "store_id",
-    "state_id",
 }
+
+OPTIONAL_STATIC_COLUMNS = {"dept_id", "cat_id", "store_id", "state_id", "item_id"}
 
 
 def validate_dataset(frame: pd.DataFrame, data_path: Path | None = None) -> None:
-    """Validate the unified dataset schema."""
+    """Validate the unified dataset schema (mandatory columns + dtypes)."""
     missing = REQUIRED_COLUMNS.difference(frame.columns)
     if missing:
         source = f" in {data_path}" if data_path else ""

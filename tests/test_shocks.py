@@ -99,6 +99,18 @@ def test_level_shift_window_is_exclusive_of_end() -> None:
     assert sh.loc[42, "demand"] == pytest.approx(orig.loc[42, "demand"])  # end day untouched
 
 
+def test_shocks_handle_integer_demand() -> None:
+    """Regression: aggregated M5 demand is int64; fractional shocks must not
+    raise a pandas LossySetitemError and must yield float demand."""
+    df = _frame(n_days=60)
+    df["demand"] = df["demand"].round().astype("int64")
+    for kind in ("level_shift", "variance_shift", "promo_spike", "supply_shock", "trend_break"):
+        out = apply_shock(df, ShockSpec(kind=kind, magnitude=0.4, start_fraction=0.5,
+                                        duration_fraction=0.3, seed=1))
+        assert len(out) == len(df)
+        assert out["demand"].dtype.kind == "f"
+
+
 def test_apply_shock_to_window_only_touches_window() -> None:
     from src.stability.shocks import apply_shock_to_window
     df = _frame(n_days=60)
