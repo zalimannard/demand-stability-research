@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demand Stability Dashboard</title>
+    <style>
+      :root {
+        --bg: #f3efe6;
+        --panel: #fffdf8;
+        --line: #d6ccb8;
+        --ink: #1f2a30;
+        --accent: #9d5c0d;
+        --accent-soft: #f1d2a8;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top, #fff8ec, var(--bg));
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      .wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .hero, .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(31, 42, 48, 0.06);
+      }
+      .hero {
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 20px;
+      }
+      .sidebar, .content {
+        display: grid;
+        gap: 20px;
+      }
+      .panel {
+        padding: 18px;
+      }
+      h1, h2, h3 {
+        margin-top: 0;
+      }
+      form, .controls {
+        display: grid;
+        gap: 10px;
+      }
+      select, button {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        font: inherit;
+        background: white;
+      }
+      button {
+        background: var(--accent);
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      .status {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--accent-soft);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+      }
+      .card {
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fffaf1;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th, td {
+        padding: 8px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+      }
+      img {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+      }
+      pre {
+        white-space: pre-wrap;
+        background: #fbf7ef;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      @media (max-width: 960px) {
+        .grid, .two {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <h1>Demand Stability Research Dashboard</h1>
+        <p>Interactive browser UI for reviewing forecasting quality, robustness scenarios, and per-series behavior during a thesis defense.</p>
+      </section>
+      <div class="grid">
+        <div class="sidebar">
+          <section class="panel">
+            <h3>Run Selection</h3>
+            <form method="get" action="/">
+              <select name="run">
+                {% for option in run_dirs %}
+                <option value="{{ option.value }}" {% if option.value == selected_run %}selected{% endif %}>{{ option.label }}</option>
+                {% endfor %}
+              </select>
+              {% if bundle %}
+              <select name="model">
+                {% for model in bundle.model_summary["model_name"].tolist() %}
+                <option value="{{ model }}" {% if model == selected_model %}selected{% endif %}>{{ model }}</option>
+                {% endfor %}
+              </select>
+              <select name="series_id">
+                {% for series_id in bundle.predictions[bundle.predictions["model_name"] == selected_model]["series_id"].drop_duplicates().tolist() %}
+                <option value="{{ series_id }}" {% if series_id == selected_series %}selected{% endif %}>{{ series_id }}</option>
+                {% endfor %}
+              </select>
+              {% endif %}
+              <button type="submit">Open Run</button>
+            </form>
+          </section>
+          <section class="panel">
+            <h3>Launch Pipeline</h3>
+            <form method="post" action="/start-run">
+              <select name="config_path">
+                {% for config_path in config_options %}
+                <option value="{{ config_path }}">{{ config_path }}</option>
+                {% endfor %}
+              </select>
+              <input type="hidden" name="target_run" value="{{ selected_run }}">
+              <button type="submit">Start Background Run</button>
+            </form>
+            <div class="status">{{ run_status.message }}</div>
+          </section>
+          {% if bundle %}
+          <section class="panel">
+            <h3>Dataset Snapshot</h3>
+            <div class="cards">
+              <div class="card"><strong>Source</strong><br>{{ bundle.dataset_summary.get("source_name", "n/a") }}</div>
+              <div class="card"><strong>Series</strong><br>{{ bundle.dataset_summary.get("n_series", "n/a") }}</div>
+              <div class="card"><strong>Rows</strong><br>{{ bundle.dataset_summary.get("n_rows", "n/a") }}</div>
+              <div class="card"><strong>Dates</strong><br>{{ bundle.dataset_summary.get("date_min", "n/a") }} to {{ bundle.dataset_summary.get("date_max", "n/a") }}</div>
+            </div>
+          </section>
+          {% endif %}
+        </div>
+        <div class="content">
+          {% if bundle %}
+          <section class="panel">
+            <h2>Model Comparison</h2>
+            {{ bundle.model_summary.to_html(index=False, classes="dataframe") | safe }}
+          </section>
+          <section class="panel">
+            <h2>Stability Summary</h2>
+            {{ bundle.stability_summary.to_html(index=False, classes="dataframe") | safe }}
+          </section>
+          <section class="panel">
+            <h2>Series Explorer</h2>
+            <div class="two">
+              <div>
+                {% if series_plot %}
+                <img src="{{ series_plot }}" alt="Series plot">
+                {% endif %}
+              </div>
+              <div>
+                {% if error_plot %}
+                <img src="{{ error_plot }}" alt="Error plot">
+                {% endif %}
+              </div>
+            </div>
+          </section>
+          <section class="panel">
+            <h2>Segment Stability</h2>
+            {{ bundle.segment_stability.to_html(index=False, classes="dataframe") | safe }}
+          </section>
+          <section class="panel">
+            <h2>Feature Importance</h2>
+            {% if bundle.feature_importance.empty %}
+            <p>No feature importance file is available for this run.</p>
+            {% else %}
+            {{ bundle.feature_importance.head(20).to_html(index=False, classes="dataframe") | safe }}
+            {% endif %}
+          </section>
+          <section class="panel">
+            <h2>Report</h2>
+            <pre>{{ bundle.report_text }}</pre>
+          </section>
+          {% else %}
+          <section class="panel">
+            <h2>No Runs Found</h2>
+            <p>Execute the pipeline first, then open this dashboard again.</p>
+          </section>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

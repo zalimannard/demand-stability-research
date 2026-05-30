@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Demand Forecasting Stability Research"
+message: "If you use this software, please cite it as below."
+type: software
+version: "1.1.0"
+date-released: "2026-05-30"
+authors:
+  - given-names: "Дмитрий"
+    family-names: "Колесников"
+    affiliation: "Казанский (Приволжский) федеральный университет"
+    email: "kolesnikov.dmitry.mail@gmail.com"
+abstract: >-
+  Reproducible research pipeline accompanying the master's thesis
+  «Анализ устойчивости моделей прогнозирования спроса в условиях волатильного
+  рынка». Combines classical baselines (ARIMA, ETS, Theta), tree-based ML
+  (RF, sklearn HGB, LightGBM, quantile GBM) and intermittent-demand methods
+  (Croston, SBA, TSB) with stress-testing under synthetic market shocks,
+  hierarchical reconciliation (MinT), conformal prediction intervals,
+  Diebold-Mariano / Friedman-Nemenyi significance tests and a structured
+  bilingual auto-report.
+keywords:
+  - demand forecasting
+  - time series
+  - stability analysis
+  - M5 forecasting competition
+  - hierarchical reconciliation
+  - conformal prediction
+license: MIT
+repository-code: "https://github.com/zalimannard/demand-stability-research"

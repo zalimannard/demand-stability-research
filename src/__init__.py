@@ -1,0 +1,2 @@
+"""Demand stability research package."""
+

@@ -1,0 +1,83 @@
+project:
+  name: demand_stability_research
+  seed: 42
+  output_dir: outputs
+  data_dir: data
+  log_level: INFO
+
+dataset:
+  source: m5
+  raw_subdir: raw/m5
+  alt_raw_dirs:
+    - dataset
+  fallback_to_synthetic: true
+  m5:
+    sales_file: sales_train_validation.csv
+    aggregation_level: dept_store
+  synthetic:
+    n_series: 12
+    n_days: 180
+    forecast_horizon: 28
+  limit_series: 24
+  min_history: 120
+
+features:
+  target_col: demand
+  date_col: date
+  series_id_col: series_id
+  static_cols: [state_id, store_id, cat_id, dept_id]
+  lag_days: [1, 7, 14, 28]
+  rolling_windows: [7, 14, 28]
+  calendar_features: [day_of_week, week_of_year, month, quarter, is_weekend]
+  use_price_features: true
+  use_event_features: true
+  use_volatility_features: true
+  use_zero_demand_features: true
+
+backtesting:
+  strategy: expanding
+  n_splits: 2
+  horizon: 28
+  step: 28
+  train_window: 180
+  expanding: true
+
+models:
+  enabled: [seasonal_naive, elastic_net, random_forest, gradient_boosting, ensemble]
+  seasonal_naive:
+    seasonal_lag: 7
+  elastic_net:
+    alpha: 0.01
+    l1_ratio: 0.5
+    max_iter: 10000
+  random_forest:
+    n_estimators: 40
+    max_depth: 8
+    min_samples_leaf: 2
+    n_jobs: -1
+  gradient_boosting:
+    max_iter: 200
+    max_depth: 6
+    learning_rate: 0.05
+    min_samples_leaf: 15
+  ensemble:
+    members: [elastic_net, random_forest, gradient_boosting]
+    weights:
+      elastic_net: 0.20
+      random_forest: 0.35
+      gradient_boosting: 0.45
+
+metrics:
+  primary: rmse
+  all: [mae, rmse, mape, smape]
+
+stability:
+  seeds: [42]
+  history_fractions: [1.0]
+  feature_groups_to_drop:
+    - []
+  noise_levels: [0.0]
+  volatility_quantile: 0.7
+
+report:
+  top_series_to_plot: 4

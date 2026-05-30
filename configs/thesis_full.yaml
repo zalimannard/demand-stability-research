@@ -1,0 +1,202 @@
+project:
+  name: demand_stability_research
+  seed: 42
+  output_dir: outputs/thesis_full
+  data_dir: data
+  log_level: INFO
+  versioned_outputs: true
+
+dataset:
+  source: m5
+  raw_subdir: raw/m5
+  alt_raw_dirs:
+    - dataset
+  fallback_to_synthetic: true
+  m5:
+    sales_file: sales_train_validation.csv
+    aggregation_level: dept_store
+  synthetic:
+    n_series: 18
+    n_days: 200
+    forecast_horizon: 28
+  limit_series:
+  min_history: 365
+
+features:
+  target_col: demand
+  date_col: date
+  series_id_col: series_id
+  static_cols: [state_id, store_id, cat_id, dept_id]
+  lag_days: [1, 7, 14, 28]
+  rolling_windows: [7, 14, 28]
+  calendar_features: [day_of_week, week_of_year, month, quarter, is_weekend]
+  fourier_periods: [365.25, 91.0]
+  fourier_orders: 2
+  use_price_features: true
+  use_event_features: true
+  use_volatility_features: true
+  use_zero_demand_features: true
+  use_cross_series_features: true
+  use_time_since_event: true
+
+backtesting:
+  strategy: rolling
+  n_splits: 4
+  horizon: 28
+  step: 28
+  train_window: 730
+  expanding: false
+
+models:
+  enabled:
+    - seasonal_naive
+    - naive_drift
+    - elastic_net
+    - random_forest
+    - gradient_boosting
+    - lightgbm
+    - quantile_gbm
+    - ets
+    - theta
+    - croston_sba
+    - tsb
+    - ensemble
+    - router_intermittent
+    - router_segment
+  seasonal_naive:
+    seasonal_lag: 7
+  naive_drift:
+    lookback: 28
+  elastic_net:
+    alpha: 0.005
+    l1_ratio: 0.4
+    max_iter: 8000
+  random_forest:
+    n_estimators: 80
+    max_depth: 10
+    min_samples_leaf: 2
+    n_jobs: -1
+  gradient_boosting:
+    max_iter: 300
+    max_depth: 6
+    learning_rate: 0.04
+    min_samples_leaf: 15
+  lightgbm:
+    n_estimators: 400
+    learning_rate: 0.04
+    num_leaves: 63
+    min_data_in_leaf: 20
+    feature_fraction: 0.9
+    bagging_fraction: 0.9
+    bagging_freq: 1
+    n_jobs: -1
+  quantile_gbm:
+    quantiles: [0.1, 0.5, 0.9]
+    n_estimators: 200
+    max_depth: 5
+    learning_rate: 0.05
+    min_samples_leaf: 20
+  ets:
+    trend: add
+    seasonal: add
+    seasonal_periods: 7
+  theta:
+    seasonality: 7
+  croston_sba:
+    alpha: 0.1
+  tsb:
+    alpha_demand: 0.1
+    alpha_prob: 0.1
+  ensemble:
+    weighting: stacking          # NNLS-fitted weights on a held-out slice
+    members: [elastic_net, random_forest, gradient_boosting, lightgbm]
+    weights:                     # fallback if stacking fails
+      elastic_net: 0.10
+      random_forest: 0.20
+      gradient_boosting: 0.30
+      lightgbm: 0.40
+  router_intermittent:           # Syntetos-Boylan routing: smooth vs intermittent
+    smooth: lightgbm
+    intermittent: tsb
+    zero_threshold: 0.3
+  router_segment:                # volatility routing: calm vs volatile series
+    calm: lightgbm
+    volatile: random_forest
+    volatility_quantile: 0.7
+
+metrics:
+  primary: rmse
+  all: [mae, rmse, mape, smape, mase]
+  mase_seasonality: 7
+  dm_horizon: 1
+
+evaluation:
+  horizons: [7, 14, 28]   # cross-horizon stability sweep
+
+business:
+  cost:
+    overstock: 1.0       # per-unit holding cost
+    understock: 4.0      # per-unit lost-sale cost (typical retail ~4×)
+
+stability:
+  seeds: [42, 77, 123]
+  history_fractions: [1.0, 0.7, 0.5]
+  feature_groups_to_drop:
+    - []
+    - [price]
+    - [calendar]
+    - [rolling]
+    - [fourier]
+  noise_levels: [0.0, 0.02, 0.05]
+  n_jobs: 1                # bump to >1 for parallel scenarios (joblib threads)
+  shocks:
+    - kind: level_shift
+      magnitude: 0.3
+      start_fraction: 0.7
+      duration_fraction: 0.2
+      seed: 42
+    - kind: variance_shift
+      magnitude: 1.0
+      start_fraction: 0.7
+      duration_fraction: 0.2
+      seed: 42
+    - kind: supply_shock
+      magnitude: 0.4
+      start_fraction: 0.75
+      duration_fraction: 0.15
+      seed: 42
+    - kind: promo_spike
+      magnitude: 0.5
+      start_fraction: 0.65
+      duration_fraction: 0.25
+      seed: 42
+  volatility_quantile: 0.7
+
+tuning:
+  enabled: false                 # flip to true once, then off — see best_hparams.json
+  n_iter: 12
+  n_splits: 3
+  models: [elastic_net, random_forest, gradient_boosting, lightgbm]
+  grids:
+    elastic_net:
+      alpha: [0.001, 0.005, 0.01, 0.05]
+      l1_ratio: [0.3, 0.5, 0.7]
+      max_iter: [5000]
+    random_forest:
+      n_estimators: [40, 60, 80, 100]
+      max_depth: [6, 8, 10, 12]
+      min_samples_leaf: [2, 4, 8]
+    gradient_boosting:
+      max_iter: [150, 250, 400]
+      max_depth: [4, 6, 8]
+      learning_rate: [0.03, 0.05, 0.08]
+      min_samples_leaf: [10, 20]
+    lightgbm:
+      n_estimators: [200, 400, 600]
+      learning_rate: [0.03, 0.05, 0.08]
+      num_leaves: [31, 63, 127]
+      min_data_in_leaf: [10, 20, 40]
+
+report:
+  top_series_to_plot: 6
+  language: ru                # ru | en (en copy is always also produced)

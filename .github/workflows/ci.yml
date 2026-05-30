@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check src tests || true   # non-blocking until we cycle through warnings
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pytest pytest-cov
+
+      - name: Run tests with coverage
+        run: pytest -q --cov=src --cov-report=xml --cov-report=term --cov-fail-under=70
+
+      - name: Smoke pipeline run (synthetic)
+        run: |
+          python scripts/run_pipeline.py --config configs/quick_synthetic.yaml
+          python scripts/validate_outputs.py
+
+      - name: Upload outputs as CI artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: outputs-${{ matrix.python-version }}
+          path: outputs/
+          retention-days: 7
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t demand-stability .
+      - name: Run smoke inside the container
+        run: |
+          docker run --rm \
+            -v ${{ github.workspace }}/outputs:/app/outputs \
+            demand-stability \
+            scripts/run_pipeline.py --config configs/quick_synthetic.yaml
