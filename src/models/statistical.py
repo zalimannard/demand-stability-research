@@ -34,7 +34,11 @@ def _maybe_parallel(items, fn, n_jobs: int):
         return [fn(item) for item in items]
     try:
         from joblib import Parallel, delayed
-        return Parallel(n_jobs=n_jobs, backend="loky")(delayed(fn)(item) for item in items)
+        # Default (loky/process) backend: parallelises the GIL-bound fits across
+        # cores in the serial phases, and — crucially — joblib auto-runs this
+        # inner call *sequentially* when it is already inside a parallel worker
+        # (the stability scenarios), avoiding a nested-process-pool hang.
+        return Parallel(n_jobs=n_jobs)(delayed(fn)(item) for item in items)
     except Exception:
         return [fn(item) for item in items]
 

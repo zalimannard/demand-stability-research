@@ -125,13 +125,18 @@ class StabilityAnalyzer:
         scenario_rows: list[pd.DataFrame] = []
         segment_rows: list[pd.DataFrame] = []
 
-        # Joblib + statsmodels don't always play well together (signals,
-        # threading); so by default we keep sequential and only flip on if the
-        # user explicitly opts in via stability.n_jobs > 1.
+        # Stability scenarios are independent full backtests, so they parallelise
+        # cleanly. We use the PROCESS-based loky backend (not threads): the heavy
+        # per-scenario work includes GIL-bound statsmodels fits, which threads
+        # cannot speed up. joblib auto-disables nested parallelism inside the
+        # workers, so each scenario runs single-threaded internally and the
+        # cores are spent across scenarios instead. Results are identical to the
+        # sequential path (each scenario is deterministic). Falls back to
+        # sequential on any backend/pickling failure. Opt in via stability.n_jobs.
         if self.n_jobs > 1 and len(requests) > 1:
             try:
                 from joblib import Parallel, delayed
-                results = Parallel(n_jobs=self.n_jobs, prefer="threads")(
+                results = Parallel(n_jobs=self.n_jobs, backend="loky")(
                     delayed(_run_one)(req, self.backtester, models_factory) for req in requests
                 )
             except Exception as exc:
