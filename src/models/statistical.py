@@ -22,12 +22,19 @@ LOGGER = logging.getLogger(__name__)
 
 
 def _maybe_parallel(items, fn, n_jobs: int):
-    """Run ``fn`` on each item, optionally via joblib if ``n_jobs != 1``."""
+    """Run ``fn`` on each item, optionally in parallel via joblib.
+
+    statsmodels fits (ARIMA/ETS/Theta) are GIL-bound — their optimisation loops
+    spend most time in Python, so a thread backend pins a single core and gives
+    no speed-up. We therefore use the process-based ``loky`` backend, which
+    genuinely spreads the per-series fits across cores. Falls back to sequential
+    execution on any backend/pickling failure (never slower than serial).
+    """
     if n_jobs == 1 or len(items) <= 1:
         return [fn(item) for item in items]
     try:
         from joblib import Parallel, delayed
-        return Parallel(n_jobs=n_jobs, prefer="threads")(delayed(fn)(item) for item in items)
+        return Parallel(n_jobs=n_jobs, backend="loky")(delayed(fn)(item) for item in items)
     except Exception:
         return [fn(item) for item in items]
 
