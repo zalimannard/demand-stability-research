@@ -1,2 +1,121 @@
-\prilozhenie{Листинг ключевых модулей}
-Заглушка приложения.
+\prilozhenie{Листинги ключевых модулей}
+
+В настоящем приложении приведены исходные тексты модулей, реализующих
+центральные методические конструкции работы: формальный критерий
+практической устойчивости и сводный индекс устойчивости (раздел~2.3), методику
+анализа восстановления после рыночного шока с расчетом периода
+полувосстановления (раздел~2.4) и фабрику моделей, по конфигурации собирающую
+весь сравниваемый набор из 14 классов (раздел~3.3). Тексты приводятся в том
+виде, в каком они находятся в репозитории проекта; нумерация строк сквозная в
+пределах каждого листинга.
+
+Модуль \texttt{stability\_index.py} реализует операциональное определение
+устойчивости из раздела~2.3. Функция \texttt{evaluate\_practical\_stability}
+проверяет четыре условия практической устойчивости и формирует вердикт
+\texttt{practically\_stable}, а функция \texttt{composite\_stability\_index}
+вычисляет сводный индекс \(\mathrm{SI}\) по формулам~\eqref{eq:accrob}
+и~\eqref{eq:si} как нормированный компромисс точности и робастности.
+
+\lstinputlisting[language=Python,caption={Критерий практической устойчивости и сводный индекс (src/evaluation/stability\_index.py)},label={lst:stability-index}]{../../src/evaluation/stability_index.py}
+
+Модуль \texttt{recovery.py} содержит методику анализа восстановления после
+синтетического шока: расчет пошаговой ошибки прогноза на горизонте
+(\texttt{per\_step\_rmse}), определение периода полувосстановления относительно
+базисного уровня RMSE (\texttt{half\_life\_to\_recovery}, формула~\eqref{eq:recovery})
+и сводную оценку с построением кривых восстановления (\texttt{evaluate\_recovery},
+\texttt{plot\_recovery\_curves}).
+
+\lstinputlisting[language=Python,caption={Анализ восстановления и период полувосстановления (src/stability/recovery.py)},label={lst:recovery}]{../../src/stability/recovery.py}
+
+Модуль \texttt{factory.py} реализует конфигурационно-управляемую сборку моделей.
+Функция \texttt{build\_models} по списку \texttt{models.enabled} из YAML-конфига
+инстанцирует требуемые классы прогнозных моделей (включая ансамбли и роутеры),
+что обеспечивает единообразное и воспроизводимое формирование сравниваемого
+набора в любом запуске конвейера.
+
+\lstinputlisting[language=Python,caption={Фабрика прогнозных моделей (src/models/factory.py)},label={lst:factory}]{../../src/models/factory.py}
+
+\prilozhenie{Дополнительные таблицы и рисунки}
+
+В этом приложении собраны вспомогательные материалы, дополняющие результаты
+главы~4. Полная сегментная сводка устойчивости по сегментам calm/volatile
+приведена в таблице~\ref{tab:seg-stability-full}; она расширяет приведенные в
+главе~4 фрагменты до всех 14 моделей и обоих сегментов и служит исходными
+данными для проверки четвертого условия критерия практической устойчивости
+(деградация на волатильном сегменте). Сопутствующая визуализация --- столбиковая
+диаграмма RMSE по сегментам (рисунок~\ref{fig:seg-rmse-app}).
+
+\begin{longtable}{L{3.4cm} c R{1.8cm} R{2.0cm} R{2.0cm} R{2.0cm}}
+  \caption{Сегментная устойчивость моделей по сегментам calm/volatile}
+  \label{tab:seg-stability-full}\\
+  \toprule
+  Модель & Сегмент & RMSE & \(\delta\)RMSE & худш. \(\delta\)RMSE & \(\delta\)MAE \\
+  \midrule
+  \endfirsthead
+  \multicolumn{6}{l}{\itshape Продолжение таблицы~\ref{tab:seg-stability-full}}\\
+  \toprule
+  Модель & Сегмент & RMSE & \(\delta\)RMSE & худш. \(\delta\)RMSE & \(\delta\)MAE \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{6}{r}{\itshape Продолжение на следующей странице}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  theta               & calm     & 126,023 & 2,058  & 13,691  & 1,138  \\
+  ets                 & calm     & 130,466 & 1,023  & 8,160   & 0,450  \\
+  random\_forest      & calm     & 145,141 & 12,928 & 147,163 & 6,930  \\
+  gradient\_boosting  & calm     & 145,954 & 9,520  & 91,771  & 5,013  \\
+  ensemble            & calm     & 157,047 & 20,986 & 144,614 & 13,542 \\
+  seasonal\_naive     & calm     & 157,246 & 0,455  & 6,844   & 0,620  \\
+  lightgbm            & calm     & 159,816 & 23,429 & 184,690 & 13,953 \\
+  router\_intermittent& calm     & 159,816 & 23,429 & 184,690 & 13,953 \\
+  router\_segment     & calm     & 160,422 & 24,430 & 169,160 & 13,925 \\
+  quantile\_gbm       & calm     & 162,893 & 11,487 & 55,852  & 6,268  \\
+  tsb                 & calm     & 186,027 & -0,001 & 0,000   & -0,000 \\
+  croston\_sba        & calm     & 196,595 & -0,001 & 0,000   & -0,000 \\
+  elastic\_net        & calm     & 217,757 & 19,794 & 140,450 & 17,681 \\
+  naive\_drift        & calm     & 424,506 & 0,640  & 11,295  & 1,361  \\
+  \midrule
+  gradient\_boosting  & volatile & 142,144 & 6,920  & 68,233  & 4,952  \\
+  random\_forest      & volatile & 146,107 & 7,762  & 88,038  & 4,408  \\
+  ensemble            & volatile & 146,692 & 18,658 & 122,408 & 10,522 \\
+  lightgbm            & volatile & 147,076 & 19,042 & 153,992 & 10,857 \\
+  router\_intermittent& volatile & 147,076 & 19,042 & 153,992 & 10,857 \\
+  router\_segment     & volatile & 151,851 & 13,756 & 136,728 & 7,080  \\
+  quantile\_gbm       & volatile & 161,624 & 7,229  & 41,945  & 4,161  \\
+  theta               & volatile & 175,641 & 0,689  & 13,111  & 0,676  \\
+  ets                 & volatile & 176,256 & 0,364  & 8,318   & 0,255  \\
+  tsb                 & volatile & 199,013 & -0,000 & 0,000   & -0,000 \\
+  elastic\_net        & volatile & 206,772 & 16,230 & 110,026 & 11,765 \\
+  croston\_sba        & volatile & 210,693 & -0,001 & 0,000   & -0,000 \\
+  seasonal\_naive     & volatile & 212,948 & 0,285  & 4,281   & 0,852  \\
+  naive\_drift        & volatile & 368,428 & 3,694  & 51,149  & 4,080  \\
+\end{longtable}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{segment_rmse.png}
+  \caption{Сравнение RMSE моделей в сегментах calm и volatile}
+  \label{fig:seg-rmse-app}
+\end{figure}
+
+Дополнительно для иллюстрации диагностики прогнозов приводятся четырехквадрантная
+диаграмма остатков (рисунок~\ref{fig:resid-diag-app}) и гистограмма
+PIT-преобразования вероятностного прогноза (рисунок~\ref{fig:pit-app}),
+подтверждающие выводы разделов~4.5 и~4.6 о наличии автокорреляции и
+гетероскедастичности остатков и об умеренной недокалиброванности интервалов.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{residual_diagnostics.png}
+  \caption{Диагностика остатков: четырехквадрантная диаграмма}
+  \label{fig:resid-diag-app}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{pit_histogram.png}
+  \caption{Гистограмма PIT-преобразования вероятностного прогноза}
+  \label{fig:pit-app}
+\end{figure}
