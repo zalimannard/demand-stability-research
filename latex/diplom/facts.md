@@ -267,7 +267,49 @@ Pinball loss:
 | 0.5 | router_intermittent | calm | 153.672 | 84.648 | 3920 |
 | 0.5 | router_intermittent | volatile | 110.736 | 61.346 | 3920 |
 
-## Кросс-горизонт: horizon_ranks ещё не готов (multi-horizon фаза) — заполнить при наличии.
+## Кросс-горизонт (horizon_ranks)
+| model_name | rmse | rank | horizon |
+| --- | --- | --- | --- |
+| lightgbm | 90.275 | 1 | 7 |
+| router_intermittent | 90.275 | 2 | 7 |
+| ensemble | 90.5 | 3 | 7 |
+| gradient_boosting | 96.111 | 4 | 7 |
+| router_segment | 97.788 | 5 | 7 |
+| quantile_gbm | 102.462 | 6 | 7 |
+| random_forest | 102.496 | 7 | 7 |
+| theta | 109.053 | 8 | 7 |
+| ets | 113.32 | 9 | 7 |
+| elastic_net | 128.115 | 10 | 7 |
+| seasonal_naive | 148.038 | 11 | 7 |
+| croston_sba | 183.555 | 12 | 7 |
+| tsb | 185.037 | 13 | 7 |
+| naive_drift | 347.222 | 14 | 7 |
+| gradient_boosting | 113.34 | 1 | 14 |
+| ensemble | 113.928 | 2 | 14 |
+| lightgbm | 114.024 | 3 | 14 |
+| router_intermittent | 114.024 | 4 | 14 |
+| random_forest | 116.296 | 5 | 14 |
+| quantile_gbm | 117.785 | 6 | 14 |
+| router_segment | 119.656 | 7 | 14 |
+| theta | 143.469 | 8 | 14 |
+| ets | 148.219 | 9 | 14 |
+| elastic_net | 154.303 | 10 | 14 |
+| seasonal_naive | 158.71 | 11 | 14 |
+| croston_sba | 186.482 | 12 | 14 |
+| tsb | 186.528 | 13 | 14 |
+| naive_drift | 354.674 | 14 | 14 |
+| ensemble | 131.884 | 1 | 28 |
+| lightgbm | 132.104 | 2 | 28 |
+| router_intermittent | 132.104 | 3 | 28 |
+| random_forest | 133.021 | 4 | 28 |
+| gradient_boosting | 134.608 | 5 | 28 |
+| router_segment | 135.329 | 6 | 28 |
+| theta | 141.037 | 7 | 28 |
+| ets | 144.941 | 8 | 28 |
+| quantile_gbm | 149.449 | 9 | 28 |
+| seasonal_naive | 174.81 | 10 | 28 |
+| tsb | 189.925 | 11 | 28 |
+| elastic_net | 194.346 | 12 | 28 |
 
 ## Power analysis: CD=2.371, рекомендуемое N рядов ≈ 394
 
