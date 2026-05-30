@@ -1,0 +1,27 @@
+\documentclass[a4paper,article]{article}
+\input{preamble}
+
+\begin{document}
+
+\input{title}
+
+% Нумерация страниц сквозная; на титуле номер не печатается, поэтому
+% содержание оказывается на стр. 2 (титул — стр. 1, без номера).
+\setcounter{page}{2}
+
+% Аннотация (в оглавление не включается, без номера страницы по требованию).
+\input{annotation}
+
+\renewcommand{\contentsname}{Содержание}
+\tableofcontents
+
+\input{chapters/intro}
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/chapter3}
+\input{chapters/chapter4}
+\input{chapters/conclusion}
+\input{chapters/bibliography}
+\input{chapters/appendix}
+
+\end{document}

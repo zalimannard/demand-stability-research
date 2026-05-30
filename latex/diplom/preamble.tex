@@ -1,0 +1,168 @@
+% =====================================================================
+%  Преамбула ВКР (XeLaTeX) — КФУ, ИВМиИТ, КАДиТП.
+%  Оформление по методичке (поля 30/20/15/20 мм, TNR 14 pt, интервал 1.5,
+%  заголовки по центру без выделения, ГОСТ-нумерация рисунков/таблиц/формул).
+%  Базируется на стиле бакалаврской работы автора, адаптировано под методичку.
+%  Компилировать: latexmk -xelatex main.tex
+% =====================================================================
+
+% --- Шрифты и кегль ---------------------------------------------------
+\usepackage{fontspec}
+\usepackage[14pt]{extsizes}
+% Liberation Serif/Mono метрически совместимы с Times New Roman / Courier New.
+\setmainfont{Liberation Serif}
+\newfontfamily\codefont{Liberation Mono}
+
+% --- Языки ------------------------------------------------------------
+% Русский обязательно вторым — иначе не работают переносы.
+\usepackage[english,russian]{babel}
+
+% --- Поля и интервалы -------------------------------------------------
+\usepackage[left=3cm,top=2cm,right=1.5cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Абзацы -----------------------------------------------------------
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+
+% --- Математика -------------------------------------------------------
+\usepackage{amsmath,amssymb,amsfonts}
+% Нумерация формул в пределах раздела: (2.1) — первая формула второго раздела.
+\numberwithin{equation}{section}
+
+% --- Ссылки (чёрные, без рамок) --------------------------------------
+\usepackage{xcolor}
+\definecolor{Black}{RGB}{0,0,0}
+\usepackage[unicode,colorlinks,allcolors=Black]{hyperref}
+\urlstyle{rm}
+
+% --- Содержание (tocloft): обычный шрифт, точки-заполнители ----------
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\hfil\normalfont\bfseries}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsubsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+\renewcommand{\cftsubsubsecpagefont}{\normalfont}
+\renewcommand{\cftdot}{.}
+\renewcommand{\cftdotsep}{1}
+\renewcommand{\cftsecdotsep}{\cftdotsep}
+% Названия глав в содержании без отступа, подглавы — с отступом.
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{0.5cm}
+\setlength{\cftsubsubsecindent}{1.0cm}
+
+% --- Заголовки: по центру, обычный шрифт (без bold/italic) -----------
+\usepackage{titlesec}
+\titleformat{\section}[block]{\normalfont\centering}{\thesection.}{0.5em}{}
+\titleformat{\subsection}[block]{\normalfont\centering}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}[block]{\normalfont\centering}{\thesubsubsection.}{0.5em}{}
+% Интервал после заголовка ~12 pt; глава начинается с новой страницы (см. \chapterstar).
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{12pt}{0pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{0pt}
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
+
+% Ненумерованные разделы (Введение, Заключение, Список источников) —
+% по центру и с занесением в оглавление.
+\newcommand{\unnumberedchapter}[1]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{#1}%
+  \begin{center}\normalfont #1\end{center}%
+  \vspace{12pt plus 2pt minus 2pt}%
+}
+% Нумерованная глава с новой страницы.
+\let\oldsection\section
+\renewcommand{\section}{\clearpage\oldsection}
+
+% --- Списки -----------------------------------------------------------
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.25cm}
+\setlist[itemize]{label={--}}
+
+% --- Рисунки ----------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\graphicspath{{images/}{../../outputs/}}
+\usepackage[labelsep=period,figurename=Рисунок,tablename=Таблица]{caption}
+\captionsetup[figure]{justification=centering,singlelinecheck=true,position=below}
+% Подпись таблицы — над таблицей, выровнена по правому краю.
+\captionsetup[table]{justification=raggedleft,singlelinecheck=false,position=above}
+
+% --- Таблицы ----------------------------------------------------------
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{tabularx}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% --- Листинги кода ----------------------------------------------------
+\usepackage{listings}
+\lstset{
+  basicstyle=\codefont\small,
+  breaklines=true,
+  frame=single,
+  framerule=0.25pt,
+  numbers=left,
+  numberstyle=\codefont\footnotesize,
+  numbersep=8pt,
+  showstringspaces=false,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
+  captionpos=t,
+  tabsize=4,
+  extendedchars=true,
+  inputencoding=utf8,
+}
+% Кириллица в листингах.
+\lstset{literate=%
+  {а}{{\cyra}}1 {б}{{\cyrb}}1 {в}{{\cyrv}}1 {г}{{\cyrg}}1 {д}{{\cyrd}}1
+  {е}{{\cyre}}1 {ж}{{\cyrzh}}1 {з}{{\cyrz}}1 {и}{{\cyri}}1 {й}{{\cyrishrt}}1
+  {к}{{\cyrk}}1 {л}{{\cyrl}}1 {м}{{\cyrm}}1 {н}{{\cyrn}}1 {о}{{\cyro}}1
+  {п}{{\cyrp}}1 {р}{{\cyrr}}1 {с}{{\cyrs}}1 {т}{{\cyrt}}1 {у}{{\cyru}}1
+  {ф}{{\cyrf}}1 {х}{{\cyrh}}1 {ц}{{\cyrc}}1 {ч}{{\cyrch}}1 {ш}{{\cyrsh}}1
+  {щ}{{\cyrshch}}1 {ъ}{{\cyrhrdsn}}1 {ы}{{\cyrery}}1 {ь}{{\cyrsftsn}}1
+  {э}{{\cyrerev}}1 {ю}{{\cyryu}}1 {я}{{\cyrya}}1
+  {А}{{\CYRA}}1 {Б}{{\CYRB}}1 {В}{{\CYRV}}1 {Г}{{\CYRG}}1 {Д}{{\CYRD}}1
+  {Е}{{\CYRE}}1 {Ж}{{\CYRZH}}1 {З}{{\CYRZ}}1 {И}{{\CYRI}}1 {Й}{{\CYRISHRT}}1
+  {К}{{\CYRK}}1 {Л}{{\CYRL}}1 {М}{{\CYRM}}1 {Н}{{\CYRN}}1 {О}{{\CYRO}}1
+  {П}{{\CYRP}}1 {Р}{{\CYRR}}1 {С}{{\CYRS}}1 {Т}{{\CYRT}}1 {У}{{\CYRU}}1
+  {Ф}{{\CYRF}}1 {Х}{{\CYRH}}1 {Ц}{{\CYRC}}1 {Ч}{{\CYRCH}}1 {Ш}{{\CYRSH}}1
+  {Щ}{{\CYRSHCH}}1 {Ъ}{{\CYRHRDSN}}1 {Ы}{{\CYRERY}}1 {Ь}{{\CYRSFTSN}}1
+  {Э}{{\CYREREV}}1 {Ю}{{\CYRYU}}1 {Я}{{\CYRYA}}1
+}
+
+% --- Список использованных источников --------------------------------
+\addto\captionsrussian{\def\refname{Список использованных источников}}
+
+% --- Микротипографика и переносы -------------------------------------
+\usepackage{lastpage}
+\usepackage{microtype}
+\sloppy
+\clubpenalty=10000
+\widowpenalty=10000
+
+% --- Нумерация страниц: внизу по центру ------------------------------
+\usepackage{fancyhdr}
+\pagestyle{plain}
+
+% --- Приложения по методичке: «Приложение А» в правом верхнем углу ----
+\newcounter{prilcnt}
+\newcommand{\prilozhenie}[1]{%
+  \clearpage
+  \stepcounter{prilcnt}%
+  \begin{flushright}\normalfont Приложение~\russianletter{\value{prilcnt}}\end{flushright}%
+  \begin{center}\normalfont #1\end{center}%
+  \phantomsection\addcontentsline{toc}{section}{Приложение~\russianletter{\value{prilcnt}}. #1}%
+  \vspace{6pt}%
+}
+% Русские буквы для приложений (без Ё,З,Й,О,Ч,Ь,Ы,Ъ по методичке/ГОСТ).
+\newcommand{\russianletter}[1]{%
+  \ifcase#1\or А\or Б\or В\or Г\or Д\or Е\or Ж\or И\or К\or Л\or М\or Н\or П\or Р\or С\or Т\or У\or Ф\or Х\or Ц\or Ш\or Щ\or Э\or Ю\or Я\fi}
