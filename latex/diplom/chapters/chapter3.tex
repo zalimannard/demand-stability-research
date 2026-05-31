@@ -30,7 +30,7 @@ $\;\to\;$ \texttt{load\_dataset()} $\;\to\;$
 \texttt{FeatureBuilder.prepare\_training\_frame()} \\[2pt]
 $\to\;$ \texttt{Backtester.run()} $\;\to\;$ \texttt{StabilityAnalyzer.run()}
 $\;\to\;$ батарея значимости / диагностика / режимы / шоки \\[2pt]
-$\to\;$ \texttt{write\_report()} + LaTeX-экспорт + \texttt{provenance.json}
+$\to\;$ \texttt{write\_report()} + экспорт таблиц + \texttt{provenance.json}
 $\;\to\;$ \texttt{outputs/runs/<ts>\_<sha7>/}
 }}
 \caption{Поток данных исследовательского конвейера}
@@ -278,7 +278,7 @@ if self.n_jobs > 1 and len(requests) > 1:
 функциями \texttt{evaluate\_practical\_stability} и
 \texttt{composite\_stability\_index} (\texttt{src/evaluation/stability\_index.py}).
 
-\subsection{Отчетность, экспорт в LaTeX и воспроизводимость}
+\subsection{Отчетность, экспорт таблиц и воспроизводимость}
 
 После завершения вычислительных этапов модуль
 \texttt{src/evaluation/reporting.py} формирует структурированный отчет функцией
@@ -289,11 +289,10 @@ if self.n_jobs > 1 and len(requests) > 1:
 сохраняются единообразно через утилиты \texttt{write\_table()} (CSV или Parquet
 по расширению), \texttt{write\_predictions()} (одновременно CSV и Parquet) и
 \texttt{write\_json()} (\texttt{src/utils/io.py}). Для прямого включения в текст
-диссертации модуль \texttt{src/evaluation/latex\_export.py} экспортирует
-ключевые таблицы в формате \texttt{booktabs} (функции
-\texttt{dataframe\_to\_latex} и \texttt{export\_thesis\_tables}), готовые к
-вставке через \verb|\input{}|; при этом служебные символы, такие как
-подчеркивание, экранируются автоматически. Единый визуальный стиль графиков
+работы предусмотрен автоматический экспорт ключевых таблиц в формат разметки
+для научной верстки (функция \texttt{export\_thesis\_tables}), при этом
+служебные символы, такие как подчеркивание, экранируются автоматически. Единый
+визуальный стиль графиков
 задается функцией \texttt{use\_thesis\_style()}
 (\texttt{src/evaluation/plotting\_style.py}) с цветоустойчивой к нарушениям
 цветовосприятия палитрой Wong-7.
