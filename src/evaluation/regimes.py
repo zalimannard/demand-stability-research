@@ -3,8 +3,8 @@
 * :func:`fit_markov_regimes` — fits a 2-state Markov-switching mean-variance
   model (Hamilton 1989 / statsmodels MarkovRegression) to a series and returns
   smoothed regime probabilities + per-regime RMSE breakdown.
-* :func:`detect_breaks_cusum` — recursive CUSUM test (Brown-Durbin-Evans 1975)
-  for structural breaks in mean. Returns the dates where the CUSUM statistic
+* :func:`detect_breaks_cusum` — OLS-CUSUM test (cumulative sum of deviations
+  from the mean) for structural breaks in mean. Returns the dates where the CUSUM statistic
   crosses the 5% boundary.
 * :func:`detect_breaks_binseg` — binary-segmentation change-point detection on
   rolling-mean. Pure NumPy fallback when ruptures is not available.
@@ -150,7 +150,7 @@ def regime_error_breakdown(regime_rows: pd.DataFrame) -> pd.DataFrame:
 
 
 def detect_breaks_cusum(values: np.ndarray) -> dict:
-    """Recursive CUSUM (Brown-Durbin-Evans 1975) for break in mean.
+    """OLS-CUSUM (cumulative sum of deviations from the mean) for break in mean.
 
     Returns the index where the cumulative deviation first crosses the 5%
     boundary, plus the maximum normalised CUSUM value. Vectorised NumPy.
