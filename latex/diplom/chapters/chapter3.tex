@@ -9,93 +9,92 @@
 Такая организация позволяет запускать как быструю синтетическую проверку, так
 и полный тяжелый прогон на данных M5, не изменяя ни строки исходного кода ---
 меняется лишь файл конфигурации. В настоящей главе описывается архитектура
-конвейера, ключевые модули и принятые инженерные решения; крупные листинги
-вынесены в Приложение~\russianletter{1}, в текст включены лишь минимальные
-фрагменты, иллюстрирующие нетривиальные места.
+конвейера, ключевые модули и принятые инженерные решения; в текст включены
+лишь минимальные фрагменты кода, иллюстрирующие нетривиальные места.
 
 \subsection{Архитектура и поток данных}
 
 Конвейер реализует линейный поток данных, в котором результат каждого этапа
 является входом для следующего. Точкой входа служит сценарий
-\texttt{scripts/run\_pipeline.py}, который разбирает аргументы командной строки
+\textit{scripts/run\_pipeline.py}, который разбирает аргументы командной строки
 (путь к конфигурации и опциональное переопределение языка отчета) и передает
-управление функции \texttt{main()} модуля \texttt{src/pipeline.py}. Поток
+управление функции \textit{main()} модуля \textit{src/pipeline.py}. Поток
 данных схематически представлен на рисунке~\ref{fig:pipeline_flow}.
 
 \begin{figure}[H]
 \centering
 \fbox{\parbox{0.92\linewidth}{\centering
-\texttt{configs/*.yaml} $\;\to\;$ \texttt{load\_config()}
-$\;\to\;$ \texttt{load\_dataset()} $\;\to\;$
-\texttt{FeatureBuilder.prepare\_training\_frame()} \\[2pt]
-$\to\;$ \texttt{Backtester.run()} $\;\to\;$ \texttt{StabilityAnalyzer.run()}
+\textit{configs/*.yaml} $\;\to\;$ \textit{load\_config()}
+$\;\to\;$ \textit{load\_dataset()} $\;\to\;$
+\textit{FeatureBuilder.prepare\_training\_frame()} \\[2pt]
+$\to\;$ \textit{Backtester.run()} $\;\to\;$ \textit{StabilityAnalyzer.run()}
 $\;\to\;$ батарея значимости / диагностика / режимы / шоки \\[2pt]
-$\to\;$ \texttt{write\_report()} + экспорт таблиц + \texttt{provenance.json}
-$\;\to\;$ \texttt{outputs/runs/<ts>\_<sha7>/}
+$\to\;$ \textit{write\_report()} + экспорт таблиц + \textit{provenance.json}
+$\;\to\;$ \textit{outputs/runs/<ts>\_<sha7>/}
 }}
 \caption{Поток данных исследовательского конвейера}
 \label{fig:pipeline_flow}
 \end{figure}
 
-Конфигурация загружается функцией \texttt{load\_config()}
-(\texttt{src/utils/config.py}) в объект, поле \texttt{raw} которого содержит
-словарь со всеми параметрами, структурированными по секциям \texttt{project},
-\texttt{dataset}, \texttt{features}, \texttt{backtesting}, \texttt{models},
-\texttt{metrics}, \texttt{stability}, \texttt{report}. Перед запуском основных
+Конфигурация загружается функцией \textit{load\_config()}
+(\textit{src/utils/config.py}) в объект, поле \textit{raw} которого содержит
+словарь со всеми параметрами, структурированными по секциям \textit{project},
+\textit{dataset}, \textit{features}, \textit{backtesting}, \textit{models},
+\textit{metrics}, \textit{stability}, \textit{report}. Перед запуском основных
 этапов вычисляется директория результатов: при включенном флаге
-\texttt{project.versioned\_outputs} функция \texttt{resolve\_output\_root()}
-(\texttt{src/utils/output\_root.py}) создает уникальный каталог вида
-\texttt{outputs/runs/<UTC-метка>\_<git-sha7>/} и обновляет символическую ссылку
-\texttt{outputs/latest}. Это стандартная для исследований в области машинного
+\textit{project.versioned\_outputs} функция \textit{resolve\_output\_root()}
+(\textit{src/utils/output\_root.py}) создает уникальный каталог вида
+\textit{outputs/runs/<UTC-метка>\_<git-sha7>/} и обновляет символическую ссылку
+\textit{outputs/latest}. Это стандартная для исследований в области машинного
 обучения идиома версионирования, которая исключает перезапись результатов
 предыдущих экспериментов и гарантирует, что каждый прогон самодостаточен.
 
 Принцип конфигурируемости проведен последовательно: число и стратегия
 временных разбиений, перечень включенных моделей, гиперпараметры, список
 сценариев устойчивости и магнитуды шоков задаются исключительно в YAML.
-Конфигурация \texttt{quick\_synthetic.yaml} принудительно использует
+Конфигурация \textit{quick\_synthetic.yaml} принудительно использует
 синтетические данные и минимальные разбиения (быстрая проверка
-работоспособности за десятки секунд), тогда как \texttt{thesis\_full.yaml}
+работоспособности за десятки секунд), тогда как \textit{thesis\_full.yaml}
 описывает рекомендованный для диссертации тяжелый прогон на агрегированных
-данных M5 уровня \texttt{dept\_store}. Все приводимые в главе~4 числа получены
-именно из конфигурации \texttt{thesis\_full.yaml}.
+данных M5 уровня \textit{dept\_store}. Все приводимые в главе~4 числа получены
+именно из конфигурации \textit{thesis\_full.yaml}.
 
 \subsection{Слой данных и инженерия признаков}
 
-Слой данных (\texttt{src/data}) реализует контракт <<единого длинного
+Слой данных (\textit{src/data}) реализует контракт <<единого длинного
 формата>>: любой источник приводится к таблице с обязательными колонками
-\texttt{series\_id}, \texttt{date}, \texttt{demand} и набором необязательных
-статических идентификаторов (\texttt{state\_id}, \texttt{store\_id},
-\texttt{cat\_id}, \texttt{dept\_id}, \texttt{item\_id}), цены и календарных
-событий. Функция \texttt{load\_dataset()} (\texttt{src/data/loader.py})
+\textit{series\_id}, \textit{date}, \textit{demand} и набором необязательных
+статических идентификаторов (\textit{state\_id}, \textit{store\_id},
+\textit{cat\_id}, \textit{dept\_id}, \textit{item\_id}), цены и календарных
+событий. Функция \textit{load\_dataset()} (\textit{src/data/loader.py})
 автоматически определяет наличие файлов M5 в одном из сконфигурированных
-каталогов и, если они найдены, вызывает \texttt{load\_m5\_dataset()}; в
+каталогов и, если они найдены, вызывает \textit{load\_m5\_dataset()}; в
 противном случае выполняется откат к синтетическому генератору
-\texttt{generate\_synthetic\_dataset()}. Контракт длинного формата
-принудительно проверяется функцией \texttt{validate\_dataset()}
-(\texttt{src/data/validation.py}) при каждой загрузке, что предотвращает
+\textit{generate\_synthetic\_dataset()}. Контракт длинного формата
+принудительно проверяется функцией \textit{validate\_dataset()}
+(\textit{src/data/validation.py}) при каждой загрузке, что предотвращает
 скрытые ошибки на ранних этапах.
 
-Модуль \texttt{src/data/m5.py} реализует чтение трех CSV-файлов соревнования
-M5 (\texttt{sales\_train\_validation.csv}, \texttt{calendar.csv},
-\texttt{sell\_prices.csv}), их разворачивание из широкого формата в длинный и
+Модуль \textit{src/data/m5.py} реализует чтение трех CSV-файлов соревнования
+M5 (\textit{sales\_train\_validation.csv}, \textit{calendar.csv},
+\textit{sell\_prices.csv}), их разворачивание из широкого формата в длинный и
 соединение по календарю и неделе цен. Ключевая особенность --- параметр
-\texttt{aggregation\_level}, задающий уровень агрегации временных рядов.
-Словарь \texttt{AGGREGATION\_COLS} сопоставляет имени уровня набор колонок
-группировки: от исходного \texttt{item\_store} (около 30\,490 рядов) до
-\texttt{dept\_store} (около 70 рядов, рекомендованный для диссертации),
-\texttt{cat\_store}, \texttt{store}, \texttt{dept}, \texttt{cat} и
-\texttt{state}. При агрегации спрос суммируется, а цена продажи усредняется по
-группе; ограничение \texttt{limit\_series} применяется уже после агрегации,
+\textit{aggregation\_level}, задающий уровень агрегации временных рядов.
+Словарь \textit{AGGREGATION\_COLS} сопоставляет имени уровня набор колонок
+группировки: от исходного \textit{item\_store} (около 30\,490 рядов) до
+\textit{dept\_store} (около 70 рядов, рекомендованный для диссертации),
+\textit{cat\_store}, \textit{store}, \textit{dept}, \textit{cat} и
+\textit{state}. При агрегации спрос суммируется, а цена продажи усредняется по
+группе; ограничение \textit{limit\_series} применяется уже после агрегации,
 поэтому оно ограничивает число групп, а не товаров. Такой подход дает
 исследователю возможность управлять компромиссом между числом рядов и
 временем прогона, не меняя кода.
 
-Центральным компонентом слоя признаков является класс \texttt{FeatureBuilder}
-(\texttt{src/features/builder.py}). Его метод
-\texttt{prepare\_training\_frame()} строит матрицу признаков для обучения:
-лаги спроса (\texttt{lag\_1}, \texttt{lag\_7}, \texttt{lag\_14},
-\texttt{lag\_28}), скользящие статистики (среднее, стандартное отклонение,
+Центральным компонентом слоя признаков является класс \textit{FeatureBuilder}
+(\textit{src/features/builder.py}). Его метод
+\textit{prepare\_training\_frame()} строит матрицу признаков для обучения:
+лаги спроса (\textit{lag\_1}, \textit{lag\_7}, \textit{lag\_14},
+\textit{lag\_28}), скользящие статистики (среднее, стандартное отклонение,
 медиана, доля нулей в окнах 7, 14, 28 дней), календарные признаки (день
 недели, неделя года, месяц, квартал, признак выходного), ценовые признаки
 (лаг цены, изменение и отношение цены), признаки волатильности (скользящее
@@ -105,16 +104,16 @@ M5 (\texttt{sales\_train\_validation.csv}, \texttt{calendar.csv},
 моделям как есть. Для повторного использования матрицы между многочисленными
 сценариями устойчивости реализована мемоизация: кэш индексируется не
 идентификатором объекта (что небезопасно из-за переиспользования
-\texttt{id} интерпретатором CPython после сборки мусора), а дешевым
+\textit{id} интерпретатором CPython после сборки мусора), а дешевым
 содержательным <<отпечатком>> кадра --- числом строк и рядов, суммой и концами
 вектора спроса, границами дат.
 
 Критически важной для корректности всего исследования является защита от
 утечки данных из будущего. Все скользящие признаки строятся на сдвинутом на
-один шаг ряде (\texttt{shift(1)}), а лаги используют операцию
-\texttt{groupby("series\_id").shift(lag)}, что гарантирует зависимость
+один шаг ряде (\textit{shift(1)}), а лаги используют операцию
+\textit{groupby("series\_id").shift(lag)}, что гарантирует зависимость
 признака для даты~\(t\) только от наблюдений строго до~\(t\). При рекурсивном
-прогнозировании отдельный метод \texttt{make\_future\_feature\_row()} собирает
+прогнозировании отдельный метод \textit{make\_future\_feature\_row()} собирает
 один признаковый ряд для будущего момента из накопленной истории, не
 обращаясь к реализованному будущему спросу. Минимальный фрагмент сборки лагов
 приведен в листинге~\ref{lst:lag}.
@@ -129,60 +128,60 @@ def _fill_lag_features(self, row, history):
 \subsection{Модели прогнозирования и фабрика}
 
 Все модели подчиняются единому интерфейсу --- абстрактному базовому классу
-\texttt{ForecastModel} (\texttt{src/models/base.py}) с методами \texttt{fit()},
-\texttt{predict()} и опциональным \texttt{get\_feature\_importance()}. Единый
+\textit{ForecastModel} (\textit{src/models/base.py}) с методами \textit{fit()},
+\textit{predict()} и опциональным \textit{get\_feature\_importance()}. Единый
 контракт позволяет бэктестеру и анализатору устойчивости работать с любой
 моделью единообразно, не зная ее внутреннего устройства. Реализованы следующие
 классы моделей.
 
 \begin{itemize}
-  \item \textbf{Наивные базовые} (\texttt{src/models/baselines.py}):
-  \texttt{SeasonalNaiveModel} (повтор значения с сезонным лагом) и
-  \texttt{NaiveDriftModel} (случайное блуждание со сносом). Сезонная наивная
+  \item \textbf{Наивные базовые} (\textit{src/models/baselines.py}):
+  \textit{SeasonalNaiveModel} (повтор значения с сезонным лагом) и
+  \textit{NaiveDriftModel} (случайное блуждание со сносом). Сезонная наивная
   модель служит знаменателем для метрики MASE.
-  \item \textbf{Машинное обучение} (\texttt{src/models/ml.py}):
-  \texttt{ElasticNetForecastModel} (линейная регрессия с эластичной сетью),
-  \texttt{RandomForestForecastModel} (случайный лес),
-  \texttt{GradientBoostingForecastModel} (гистограммный градиентный бустинг
-  \texttt{HistGradientBoostingRegressor}), \texttt{LightGBMForecastModel} с
+  \item \textbf{Машинное обучение} (\textit{src/models/ml.py}):
+  \textit{ElasticNetForecastModel} (линейная регрессия с эластичной сетью),
+  \textit{RandomForestForecastModel} (случайный лес),
+  \textit{GradientBoostingForecastModel} (гистограммный градиентный бустинг
+  \textit{HistGradientBoostingRegressor}), \textit{LightGBMForecastModel} с
   нативной поддержкой категориальных признаков [12] и
-  \texttt{QuantileGradientBoostingForecastModel}, обучающий по одной модели на
+  \textit{QuantileGradientBoostingForecastModel}, обучающий по одной модели на
   каждый квантиль P10/P50/P90. Линейная модель и случайный лес используют
-  единый предобработчик \texttt{ColumnTransformer} (импутация, масштабирование,
+  единый предобработчик \textit{ColumnTransformer} (импутация, масштабирование,
   one-hot-кодирование), тогда как LightGBM кодирует категории нативно через
-  тип \texttt{category}, что дает выигрыш по скорости и точности.
-  \item \textbf{Статистические} (\texttt{src/models/statistical.py}): ARIMA
-  (через \texttt{SARIMAX} из \texttt{statsmodels}), ETS (Хольта--Уинтерса) и
+  тип \textit{category}, что дает выигрыш по скорости и точности.
+  \item \textbf{Статистические} (\textit{src/models/statistical.py}): ARIMA
+  (через \textit{SARIMAX} из \textit{statsmodels}), ETS (Хольта--Уинтерса) и
   Theta. Эти модели не используют матрицу признаков, а обучаются на сыром ряде
-  спроса каждой серии. Общий каркас \texttt{\_SeriesForecastCache} обучает
-  модель по сериям параллельно через \texttt{joblib} с процессным
-  бэкендом \texttt{loky} (оптимизационные циклы \texttt{statsmodels} ограничены
+  спроса каждой серии. Общий каркас \textit{\_SeriesForecastCache} обучает
+  модель по сериям параллельно через \textit{joblib} с процессным
+  бэкендом \textit{loky} (оптимизационные циклы \textit{statsmodels} ограничены
   GIL, поэтому потоковый бэкенд не дал бы ускорения) и отслеживает число
   неудачных подгонок с откатом на среднее по серии.
-  \item \textbf{Прерывистый спрос} (\texttt{src/models/intermittent.py}):
+  \item \textbf{Прерывистый спрос} (\textit{src/models/intermittent.py}):
   классический метод Кростона, его поправка SBA (Syntetos--Boylan) [3] и метод
   TSB (Teunter--Syntetos--Babai) [4], рекомендованный для сильно прерывистых
   рядов.
-  \item \textbf{Ансамбли} (\texttt{src/models/ensemble.py}):
-  \texttt{WeightedEnsembleForecastModel} с фиксированными весами из
-  конфигурации и \texttt{StackingEnsembleForecastModel}, подбирающий веса
+  \item \textbf{Ансамбли} (\textit{src/models/ensemble.py}):
+  \textit{WeightedEnsembleForecastModel} с фиксированными весами из
+  конфигурации и \textit{StackingEnsembleForecastModel}, подбирающий веса
   методом неотрицательных наименьших квадратов (NNLS) на хронологическом
   отложенном <<хвосте>> обучающего окна. Разбиение производится строго по
   уникальным датам, а не по позициям строк, чтобы отложенная часть была
   действительно поздней по времени для всех рядов одновременно.
-  \item \textbf{Маршрутизаторы} (\texttt{src/models/routing.py}):
-  \texttt{IntermittentRouter} классифицирует каждый ряд по таксономии
+  \item \textbf{Маршрутизаторы} (\textit{src/models/routing.py}):
+  \textit{IntermittentRouter} классифицирует каждый ряд по таксономии
   Syntetos--Boylan (smooth / intermittent / erratic / lumpy на основе среднего
   межспросового интервала ADI и квадрата коэффициента вариации \(CV^2\)) [3] и
   направляет его либо к гладкой ML-модели, либо к специалисту по прерывистому
-  спросу; \texttt{SegmentRouter} разделяет ряды на спокойные и волатильные.
+  спросу; \textit{SegmentRouter} разделяет ряды на спокойные и волатильные.
 \end{itemize}
 
-Создание моделей сосредоточено в функции \texttt{build\_models()}
-(\texttt{src/models/factory.py}), которая по списку \texttt{models.enabled} из
+Создание моделей сосредоточено в функции \textit{build\_models()}
+(\textit{src/models/factory.py}), которая по списку \textit{models.enabled} из
 конфигурации инстанцирует требуемые объекты, подставляя гиперпараметры из
 соответствующих секций YAML и разумные значения по умолчанию из словаря
-\texttt{\_ML\_DEFAULTS}. Важное инженерное решение: члены ансамблей и
+\textit{\_ML\_DEFAULTS}. Важное инженерное решение: члены ансамблей и
 подмодели маршрутизаторов всегда создаются как свежие экземпляры, никогда не
 совпадающие по ссылке с моделями верхнего уровня, --- это исключает ситуацию,
 когда обучение одной модели мутирует состояние другой. Фабрика передается в
@@ -192,59 +191,59 @@ def _fill_lag_features(self, row, history):
 
 \subsection{Бэктестер, анализатор устойчивости и параллелизм}
 
-Класс \texttt{Backtester} (\texttt{src/evaluation/backtesting.py}) реализует
-протокол временного бэктестинга. Метод \texttt{generate\_splits()} формирует
+Класс \textit{Backtester} (\textit{src/evaluation/backtesting.py}) реализует
+протокол временного бэктестинга. Метод \textit{generate\_splits()} формирует
 фолды по глобальным датам --- одни и те же тренировочные и тестовые окна для
 всех рядов, что является обязательным условием корректности теста
 Диболда--Мариано и ранжирования Фридмана [1, 5]. Поддерживаются стратегии
-\texttt{rolling} (скользящее окно фиксированной ширины) и \texttt{expanding}
-(расширяющееся окно), параметризуемые шириной окна \texttt{train\_window},
-шагом \texttt{step}, горизонтом \texttt{horizon} и числом фолдов
-\texttt{n\_splits}.
+\textit{rolling} (скользящее окно фиксированной ширины) и \textit{expanding}
+(расширяющееся окно), параметризуемые шириной окна \textit{train\_window},
+шагом \textit{step}, горизонтом \textit{horizon} и числом фолдов
+\textit{n\_splits}.
 
 Прогнозирование на горизонт реализовано как векторизованный рекурсивный
-многошаговый проход (\texttt{\_forecast\_split()}): для каждой прогнозируемой
+многошаговый проход (\textit{\_forecast\_split()}): для каждой прогнозируемой
 даты признаковые ряды всех серий собираются разом и подаются в
-\texttt{model.predict()} единым пакетом, после чего предсказание добавляется в
+\textit{model.predict()} единым пакетом, после чего предсказание добавляется в
 рекурсивную историю и становится лагом для следующего шага. По сравнению с
 поячеечным циклом такая пакетизация дает ускорение на порядок на прогонах
-размера \texttt{dept\_store}. Параметр \texttt{feedback\_actuals} переключает
-режим обратной связи: значение \texttt{False} (по умолчанию) подает в историю
+размера \textit{dept\_store}. Параметр \textit{feedback\_actuals} переключает
+режим обратной связи: значение \textit{False} (по умолчанию) подает в историю
 собственное предсказание модели (классический рекурсивный режим основного
-бэктеста), а \texttt{True} --- реализованный спрос (режим
+бэктеста), а \textit{True} --- реализованный спрос (режим
 <<один-шаг-вперед-с-обновлением>>, используемый анализом восстановления, чтобы
 модель действительно <<видела>> разворачивающийся шок). Возмущения, требуемые
-сценариями устойчивости, встроены прямо в бэктестер: метод \texttt{run()}
-принимает долю сохраняемой истории \texttt{history\_fraction}, список
-отбрасываемых групп признаков \texttt{drop\_feature\_groups} и уровень шума
-\texttt{noise\_level}.
+сценариями устойчивости, встроены прямо в бэктестер: метод \textit{run()}
+принимает долю сохраняемой истории \textit{history\_fraction}, список
+отбрасываемых групп признаков \textit{drop\_feature\_groups} и уровень шума
+\textit{noise\_level}.
 
-Класс \texttt{StabilityAnalyzer} (\texttt{src/stability/analyzer.py})
-оркеструет пертурбационные сценарии. Метод \texttt{\_build\_requests()}
+Класс \textit{StabilityAnalyzer} (\textit{src/stability/analyzer.py})
+оркеструет пертурбационные сценарии. Метод \textit{\_build\_requests()}
 разворачивает конфигурацию в список независимых запросов: по одному на каждое
 зерно генератора, долю истории, группу отбрасываемых признаков, уровень шума и
 синтетический шок. Сценарии, воспроизводящие невозмущенный прогон (базовое
 зерно, полная история, отсутствие отбрасывания и нулевой шум), помечаются
-флагом \texttt{is\_baseline} и исключаются из агрегации робастности, чтобы
+флагом \textit{is\_baseline} и исключаются из агрегации робастности, чтобы
 многократный повтор базового результата не занижал искусственно разброс рангов
 и не завышал оценку устойчивости. Синтетические шоки применяются модулем
-\texttt{src/stability/shocks.py}: реализованы инжекторы \texttt{level\_shift},
-\texttt{variance\_shift}, \texttt{supply\_shock}, \texttt{promo\_spike} и
-\texttt{trend\_break}, зарегистрированные в диспетчере \texttt{\_DISPATCH};
+\textit{src/stability/shocks.py}: реализованы инжекторы \textit{level\_shift},
+\textit{variance\_shift}, \textit{supply\_shock}, \textit{promo\_spike} и
+\textit{trend\_break}, зарегистрированные в диспетчере \textit{\_DISPATCH};
 магнитуды откалиброваны под исторические события (COVID-19, блокировка
 Суэцкого канала, распродажи 11.11 и <<черная пятница>>, санкции). Шоки в
 основном анализе бьют по тренировочной части ряда, тогда как отдельный анализ
-восстановления (\texttt{src/stability/recovery.py}) через
-\texttt{apply\_shock\_to\_window} применяет шок к самому окну прогноза и строит
+восстановления (\textit{src/stability/recovery.py}) через
+\textit{apply\_shock\_to\_window} применяет шок к самому окну прогноза и строит
 кривую затухания ошибки с метрикой времени полувосстановления (подробности и
 числа --- см. главу~4).
 
 Поскольку каждый сценарий устойчивости --- это независимый полный бэктест, они
-естественным образом распараллеливаются. При значении \texttt{stability.n\_jobs}
-больше единицы анализатор запускает сценарии через \texttt{joblib} с
-\textbf{процессным} бэкендом \texttt{loky}, а не потоковым: тяжелая работа
-внутри сценария включает GIL-связанные подгонки \texttt{statsmodels}, которые
-потоки ускорить не способны. Существенно, что \texttt{joblib} автоматически
+естественным образом распараллеливаются. При значении \textit{stability.n\_jobs}
+больше единицы анализатор запускает сценарии через \textit{joblib} с
+\textbf{процессным} бэкендом \textit{loky}, а не потоковым: тяжелая работа
+внутри сценария включает GIL-связанные подгонки \textit{statsmodels}, которые
+потоки ускорить не способны. Существенно, что \textit{joblib} автоматически
 отключает вложенный параллелизм внутри рабочих процессов, поэтому каждый
 сценарий исполняется внутри себя однопоточно, а ядра расходуются на
 параллельное выполнение разных сценариев. Результаты при этом побитно совпадают
@@ -267,95 +266,95 @@ if self.n_jobs > 1 and len(requests) > 1:
 \end{lstlisting}
 
 Промежуточные результаты каждого сценария потоково сохраняются в каталог
-\texttt{checkpoints/} в формате Parquet, что позволяет возобновить длительный
+\textit{checkpoints/} в формате Parquet, что позволяет возобновить длительный
 прогон после прерывания. Агрегация устойчивости (функции
-\texttt{compute\_rank\_stability}, \texttt{build\_segment\_stability\_table} и
-методы \texttt{summarize\_fold\_stability}, \texttt{\_summarize\_scenario})
+\textit{compute\_rank\_stability}, \textit{build\_segment\_stability\_table} и
+методы \textit{summarize\_fold\_stability}, \textit{\_summarize\_scenario})
 вычисляет коэффициент вариации RMSE по сценариям, деградацию на худшем фолде,
 стандартное отклонение рангов и дельты на спокойных и волатильных сегментах ---
 ровно те величины, через которые в главе~2 формализован критерий практической
 устойчивости. Этот критерий, а также сводный индекс устойчивости вычисляются
-функциями \texttt{evaluate\_practical\_stability} и
-\texttt{composite\_stability\_index} (\texttt{src/evaluation/stability\_index.py}).
+функциями \textit{evaluate\_practical\_stability} и
+\textit{composite\_stability\_index} (\textit{src/evaluation/stability\_index.py}).
 
 \subsection{Отчетность, экспорт таблиц и воспроизводимость}
 
 После завершения вычислительных этапов модуль
-\texttt{src/evaluation/reporting.py} формирует структурированный отчет функцией
-\texttt{write\_report()}. Отчет двуязычный (русский и английский), содержит 17
+\textit{src/evaluation/reporting.py} формирует структурированный отчет функцией
+\textit{write\_report()}. Отчет двуязычный (русский и английский), содержит 17
 разделов с исполнительным резюме, подписями к рисункам и таблицам и
 вычисленными дельтами; при основном русском языке дополнительно генерируется
-параллельная английская копия \texttt{report.en.md}. Все таблицы и рисунки
-сохраняются единообразно через утилиты \texttt{write\_table()} (CSV или Parquet
-по расширению), \texttt{write\_predictions()} (одновременно CSV и Parquet) и
-\texttt{write\_json()} (\texttt{src/utils/io.py}). Для прямого включения в текст
+параллельная английская копия \textit{report.en.md}. Все таблицы и рисунки
+сохраняются единообразно через утилиты \textit{write\_table()} (CSV или Parquet
+по расширению), \textit{write\_predictions()} (одновременно CSV и Parquet) и
+\textit{write\_json()} (\textit{src/utils/io.py}). Для прямого включения в текст
 работы предусмотрен автоматический экспорт ключевых таблиц в формат разметки
-для научной верстки (функция \texttt{export\_thesis\_tables}), при этом
+для научной верстки (функция \textit{export\_thesis\_tables}), при этом
 служебные символы, такие как подчеркивание, экранируются автоматически. Единый
 визуальный стиль графиков
-задается функцией \texttt{use\_thesis\_style()}
-(\texttt{src/evaluation/plotting\_style.py}) с цветоустойчивой к нарушениям
+задается функцией \textit{use\_thesis\_style()}
+(\textit{src/evaluation/plotting\_style.py}) с цветоустойчивой к нарушениям
 цветовосприятия палитрой Wong-7.
 
 Воспроизводимость обеспечивается на нескольких уровнях. Во-первых, как описано
 выше, результаты каждого прогона версионируются по UTC-метке и короткому хешу
 git-коммита. Во-вторых, рядом с результатами сохраняется файл
-\texttt{provenance.json}, формируемый функцией \texttt{collect\_provenance()}
-(\texttt{src/utils/provenance.py}): он фиксирует полный SHA git-коммита и
+\textit{provenance.json}, формируемый функцией \textit{collect\_provenance()}
+(\textit{src/utils/provenance.py}): он фиксирует полный SHA git-коммита и
 признак <<грязного>> рабочего дерева, версию Python и реализацию интерпретатора,
 платформу и архитектуру машины, а также версии всех ключевых пакетов
-(\texttt{numpy}, \texttt{pandas}, \texttt{scikit-learn}, \texttt{statsmodels},
-\texttt{lightgbm} и других). В-третьих, класс \texttt{TimingTracker} измеряет
-длительность каждого этапа и сохраняет ее в \texttt{timing.json}. Совокупность
-файлов \texttt{run\_config.json}, \texttt{provenance.json} и \texttt{timing.json}
+(\textit{numpy}, \textit{pandas}, \textit{scikit-learn}, \textit{statsmodels},
+\textit{lightgbm} и других). В-третьих, класс \textit{TimingTracker} измеряет
+длительность каждого этапа и сохраняет ее в \textit{timing.json}. Совокупность
+файлов \textit{run\_config.json}, \textit{provenance.json} и \textit{timing.json}
 делает любой прогон полностью восстановимым из единственного архива.
 
 Полнота результатов автоматически контролируется: сценарий
-\texttt{scripts/validate\_outputs.py} проверяет наличие 45 обязательных
+\textit{scripts/validate\_outputs.py} проверяет наличие 45 обязательных
 артефактов. В их число входят таблицы сравнения моделей и устойчивости
-(\texttt{model\_comparison}, \texttt{stability\_summary},
-\texttt{scenario\_stability}, \texttt{stability\_index},
-\texttt{practical\_stability}), метрики WRMSSE с сопоставлением против
+(\textit{model\_comparison}, \textit{stability\_summary},
+\textit{scenario\_stability}, \textit{stability\_index},
+\textit{practical\_stability}), метрики WRMSSE с сопоставлением против
 опубликованных результатов M5 [2], таблицы статистической значимости
-(\texttt{diebold\_mariano}, \texttt{wilcoxon}, \texttt{friedman\_ranks},
-\texttt{power\_analysis.json}, \texttt{bootstrap\_rmse} и
-\texttt{bootstrap\_mae}), вероятностные диагностики (\texttt{quantile\_pinball},
-\texttt{conformal\_intervals.json}, \texttt{crps.json}), таблицы режимов и
-дрейфа (\texttt{markov\_regimes}, \texttt{structural\_breaks},
-\texttt{drift\_report}), реконсиляции MinT, восстановления после шоков,
+(\textit{diebold\_mariano}, \textit{wilcoxon}, \textit{friedman\_ranks},
+\textit{power\_analysis.json}, \textit{bootstrap\_rmse} и
+\textit{bootstrap\_mae}), вероятностные диагностики (\textit{quantile\_pinball},
+\textit{conformal\_intervals.json}, \textit{crps.json}), таблицы режимов и
+дрейфа (\textit{markov\_regimes}, \textit{structural\_breaks},
+\textit{drift\_report}), реконсиляции MinT, восстановления после шоков,
 бизнес-анализов, а также все рисунки (диаграмма критической разницы
-\texttt{mcb\_diagram}, тепловая карта устойчивости, кривые восстановления,
+\textit{mcb\_diagram}, тепловая карта устойчивости, кривые восстановления,
 гистограмма PIT, графики калибровки и прочие) и двуязычный отчет
-\texttt{report.md}.
+\textit{report.md}.
 
 \subsection{Тестирование и аудит отсутствия утечек}
 
 Корректность конвейера подкреплена набором автоматических тестов на базе
-\texttt{pytest}: на момент написания работы проект содержит 111 автоматических
+\textit{pytest}: на момент написания работы проект содержит 111 автоматических
 тестов в 28 тестовых модулях (все проходят), покрывающих метрики, модели всех
 классов, инженерию
 признаков, бэктестер, анализатор устойчивости, шоки и восстановление,
 статистическую значимость, вероятностный прогноз, режимы, дрейф, иерархическую
 реконсиляцию и интеграционный прогон всего конвейера на синтетических данных
-(\texttt{tests/test\_pipeline\_integration.py}). Юнит-тесты исполняются за
-секунды и отделены от более тяжелых интеграционных маркером \texttt{integration},
+(\textit{tests/test\_pipeline\_integration.py}). Юнит-тесты исполняются за
+секунды и отделены от более тяжелых интеграционных маркером \textit{integration},
 что позволяет запускать быструю проверку отдельно.
 
 Наиболее ответственным является аудит отсутствия утечек будущего
-(\texttt{tests/test\_no\_leakage.py}). Поскольку любая утечка реализованного
+(\textit{tests/test\_no\_leakage.py}). Поскольку любая утечка реализованного
 будущего спроса в признаки делает весь бэктест недействительным, этот тест
 проверяет инвариант напрямую и двусторонне. Тест
-\texttt{test\_recursive\_feature\_row\_depends\_only\_on\_history}
+\textit{test\_recursive\_feature\_row\_depends\_only\_on\_history}
 <<отравляет>> контекст ряда фиктивным будущим значением спроса (\(10^6\)) и
 убеждается, что \emph{ни один} признак, построенный методом
-\texttt{make\_future\_feature\_row()}, не изменился побитно; в качестве
+\textit{make\_future\_feature\_row()}, не изменился побитно; в качестве
 контрольной проверки он же <<отравляет>> последнее наблюдаемое значение истории
-и убеждается, что признак \texttt{lag\_1} \emph{обязан} измениться --- это
+и убеждается, что признак \textit{lag\_1} \emph{обязан} измениться --- это
 исключает ложноположительный результат, при котором лаги вовсе не ссылаются на
 историю. Второй тест,
-\texttt{test\_lag\_columns\_have\_no\_future\_leak\_in\_training\_frame},
+\textit{test\_lag\_columns\_have\_no\_future\_leak\_in\_training\_frame},
 проверяет на обучающей матрице, что для каждой пары (ряд, дата) признак
-\texttt{lag\_k} в точности равен спросу за~\(k\) шагов назад в исходном кадре,
+\textit{lag\_k} в точности равен спросу за~\(k\) шагов назад в исходном кадре,
 а не на дату вперед и не на текущую дату. Совокупность этих проверок дает
 формальную гарантию, что протокол бэктестинга, описанный в главе~2,
 реализован без заглядывания в будущее, а значит, все приведенные в главе~4
