@@ -148,15 +148,15 @@ def _fill_lag_features(self, row, history):
   \textit{QuantileGradientBoostingForecastModel}, обучающий по одной модели на
   каждый квантиль P10/P50/P90. Линейная модель и случайный лес используют
   единый предобработчик \textit{ColumnTransformer} (импутация, масштабирование,
-  one-hot-кодирование), тогда как LightGBM кодирует категории нативно через
+  one-hot-кодирование) [16, 20], тогда как LightGBM кодирует категории нативно через
   тип \textit{category}, что дает выигрыш по скорости и точности.
   \item \textbf{Статистические} (\textit{src/models/statistical.py}): ARIMA
-  (через \textit{SARIMAX} из \textit{statsmodels}), ETS (Хольта--Уинтерса) и
+  (через \textit{SARIMAX} из \textit{statsmodels}) [17, 21], ETS (Хольта--Уинтерса) и
   Theta. Эти модели не используют матрицу признаков, а обучаются на сыром ряде
   спроса каждой серии. Общий каркас \textit{\_SeriesForecastCache} обучает
   модель по сериям параллельно через \textit{joblib} с процессным
   бэкендом \textit{loky} (оптимизационные циклы \textit{statsmodels} ограничены
-  GIL, поэтому потоковый бэкенд не дал бы ускорения) и отслеживает число
+  глобальной блокировкой интерпретатора (GIL), поэтому потоковый бэкенд не дал бы ускорения) и отслеживает число
   неудачных подгонок с откатом на среднее по серии.
   \item \textbf{Прерывистый спрос} (\textit{src/models/intermittent.py}):
   классический метод Кростона, его поправка SBA (Syntetos--Boylan) [3] и метод
@@ -195,7 +195,7 @@ def _fill_lag_features(self, row, history):
 протокол временного бэктестинга. Метод \textit{generate\_splits()} формирует
 фолды по глобальным датам --- одни и те же тренировочные и тестовые окна для
 всех рядов, что является обязательным условием корректности теста
-Диболда--Мариано и ранжирования Фридмана [1, 5]. Поддерживаются стратегии
+Диболда--Мариано и ранжирования Фридмана [1,~5]. Поддерживаются стратегии
 \textit{rolling} (скользящее окно фиксированной ширины) и \textit{expanding}
 (расширяющееся окно), параметризуемые шириной окна \textit{train\_window},
 шагом \textit{step}, горизонтом \textit{horizon} и числом фолдов
@@ -293,7 +293,7 @@ if self.n_jobs > 1 and len(requests) > 1:
 служебные символы, такие как подчеркивание, экранируются автоматически. Единый
 визуальный стиль графиков
 задается функцией \textit{use\_thesis\_style()}
-(\textit{src/evaluation/plotting\_style.py}) с цветоустойчивой к нарушениям
+(\textit{src/evaluation/plotting\_style.py}) с устойчивой к нарушениям
 цветовосприятия палитрой Wong-7.
 
 Воспроизводимость обеспечивается на нескольких уровнях. Во-первых, как описано
@@ -314,8 +314,8 @@ git-коммита. Во-вторых, рядом с результатами с
 артефактов. В их число входят таблицы сравнения моделей и устойчивости
 (\textit{model\_comparison}, \textit{stability\_summary},
 \textit{scenario\_stability}, \textit{stability\_index},
-\textit{practical\_stability}), метрики WRMSSE с сопоставлением против
-опубликованных результатов M5 [2], таблицы статистической значимости
+\textit{practical\_stability}), метрики WRMSSE с сопоставлением с
+опубликованными результатами M5 [2], таблицы статистической значимости
 (\textit{diebold\_mariano}, \textit{wilcoxon}, \textit{friedman\_ranks},
 \textit{power\_analysis.json}, \textit{bootstrap\_rmse} и
 \textit{bootstrap\_mae}), вероятностные диагностики (\textit{quantile\_pinball},
