@@ -1,0 +1,21 @@
+\begin{table}[h]
+\centering
+\caption{Mint Reconciliation}
+\label{tab:mint_reconciliation}
+\begin{tabular}{lrrrrrrr}
+\toprule
+model\_name & weighting & rmse\_unreconciled & rmse\_reconciled & delta\_rmse & improvement\_pct & n\_levels & n\_bottom \\
+\midrule
+theta & ols & 287.501 & 287.501 & -0.0 & 0.0 & 44 & 30 \\
+seasonal\_naive & ols & 322.566 & 322.566 & -0.0 & 0.0 & 44 & 30 \\
+croston\_sba & ols & 380.538 & 380.538 & -0.0 & 0.0 & 44 & 30 \\
+elastic\_net & ols & 269.613 & 269.613 & -0.0 & 0.0 & 44 & 30 \\
+naive\_drift & ols & 811.381 & 811.381 & -0.0 & 0.0 & 44 & 30 \\
+quantile\_gbm & ols & 245.084 & 245.084 & -0.0 & 0.0 & 44 & 30 \\
+random\_forest & ols & 222.835 & 222.835 & 0.0 & 0.0 & 44 & 30 \\
+gradient\_boosting & ols & 253.435 & 253.435 & 0.0 & 0.0 & 44 & 30 \\
+ensemble & ols & 248.026 & 248.026 & 0.0 & -0.0 & 44 & 30 \\
+lightgbm & ols & 285.932 & 285.932 & 0.0 & -0.0 & 44 & 30 \\
+\bottomrule
+\end{tabular}
+\end{table}

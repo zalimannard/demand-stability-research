@@ -1,0 +1,25 @@
+\begin{table}[h]
+\centering
+\caption{Cost Summary}
+\label{tab:cost_summary}
+\begin{tabular}{lrrrrrrr}
+\toprule
+model\_name & mean\_total\_cost & mean\_overstock\_cost & mean\_understock\_cost & overstock\_units & understock\_units & overstock\_unit\_cost & understock\_unit\_cost \\
+\midrule
+ensemble & 223.957 & 22.575 & 201.382 & 22.575 & 50.346 & 1.0 & 4.0 \\
+lightgbm & 224.205 & 22.594 & 201.611 & 22.594 & 50.403 & 1.0 & 4.0 \\
+router\_intermittent & 224.205 & 22.594 & 201.611 & 22.594 & 50.403 & 1.0 & 4.0 \\
+router\_segment & 228.166 & 23.359 & 204.807 & 23.359 & 51.202 & 1.0 & 4.0 \\
+random\_forest & 228.428 & 24.525 & 203.903 & 24.525 & 50.976 & 1.0 & 4.0 \\
+theta & 231.453 & 24.811 & 206.642 & 24.811 & 51.66 & 1.0 & 4.0 \\
+ets & 236.1 & 27.909 & 208.191 & 27.909 & 52.048 & 1.0 & 4.0 \\
+gradient\_boosting & 256.51 & 16.516 & 239.994 & 16.516 & 59.998 & 1.0 & 4.0 \\
+quantile\_gbm & 270.485 & 17.96 & 252.525 & 17.96 & 63.131 & 1.0 & 4.0 \\
+seasonal\_naive & 295.201 & 31.965 & 263.236 & 31.965 & 65.809 & 1.0 & 4.0 \\
+tsb & 299.156 & 45.559 & 253.597 & 45.559 & 63.399 & 1.0 & 4.0 \\
+naive\_drift & 329.488 & 206.963 & 122.525 & 206.963 & 30.631 & 1.0 & 4.0 \\
+croston\_sba & 344.236 & 31.478 & 312.758 & 31.478 & 78.189 & 1.0 & 4.0 \\
+elastic\_net & 432.009 & 10.487 & 421.521 & 10.487 & 105.38 & 1.0 & 4.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

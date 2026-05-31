@@ -1,0 +1,251 @@
+{"ts": "2026-05-30T19:41:51", "level": "INFO", "logger": "src.pipeline", "message": "Starting pipeline with config /home/zalimannard/PyCharmMiscProject/configs/thesis_full.yaml"}
+{"ts": "2026-05-30T19:41:51", "level": "INFO", "logger": "src.pipeline", "message": "Output root: /home/zalimannard/PyCharmMiscProject/outputs/thesis_full/runs/20260530-164151_97cace2"}
+{"ts": "2026-05-30T19:41:51", "level": "INFO", "logger": "src.data.loader", "message": "Loading M5 dataset from /home/zalimannard/PyCharmMiscProject/dataset (aggregation_level=dept_store)"}
+{"ts": "2026-05-30T19:41:51", "level": "INFO", "logger": "src.data.m5", "message": "Reading M5 CSV files from /home/zalimannard/PyCharmMiscProject/dataset ..."}
+{"ts": "2026-05-30T19:41:54", "level": "INFO", "logger": "src.data.m5", "message": "CSV files loaded. Melting to long format (30490 rows × 1913 day-columns) ..."}
+{"ts": "2026-05-30T19:42:30", "level": "INFO", "logger": "src.data.m5", "message": "Aggregating to dept_store level ..."}
+{"ts": "2026-05-30T19:42:48", "level": "INFO", "logger": "src.data.m5", "message": "Aggregation done: 70 series."}
+{"ts": "2026-05-30T19:42:48", "level": "INFO", "logger": "src.data.m5", "message": "Dataset ready: 70 series, 133910 rows."}
+{"ts": "2026-05-30T19:42:49", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 0"}
+{"ts": "2026-05-30T19:42:49", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 0"}
+{"ts": "2026-05-30T19:42:50", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 0"}
+{"ts": "2026-05-30T19:42:53", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 0"}
+{"ts": "2026-05-30T19:43:31", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 0"}
+{"ts": "2026-05-30T19:43:33", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 0"}
+{"ts": "2026-05-30T19:43:36", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 0"}
+{"ts": "2026-05-30T19:47:44", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 0"}
+{"ts": "2026-05-30T19:47:51", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 0"}
+{"ts": "2026-05-30T19:47:52", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 0"}
+{"ts": "2026-05-30T19:47:52", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 0"}
+{"ts": "2026-05-30T19:47:52", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 0"}
+{"ts": "2026-05-30T19:48:28", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}"}
+{"ts": "2026-05-30T19:49:13", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 0"}
+{"ts": "2026-05-30T19:49:16", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 0"}
+{"ts": "2026-05-30T19:49:56", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 1"}
+{"ts": "2026-05-30T19:49:57", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 1"}
+{"ts": "2026-05-30T19:49:57", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 1"}
+{"ts": "2026-05-30T19:50:00", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 1"}
+{"ts": "2026-05-30T19:50:38", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 1"}
+{"ts": "2026-05-30T19:50:40", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 1"}
+{"ts": "2026-05-30T19:50:43", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 1"}
+{"ts": "2026-05-30T19:54:54", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 1"}
+{"ts": "2026-05-30T19:55:02", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 1"}
+{"ts": "2026-05-30T19:55:03", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 1"}
+{"ts": "2026-05-30T19:55:03", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 1"}
+{"ts": "2026-05-30T19:55:04", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 1"}
+{"ts": "2026-05-30T19:55:41", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}"}
+{"ts": "2026-05-30T19:56:26", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 1"}
+{"ts": "2026-05-30T19:56:29", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 1"}
+{"ts": "2026-05-30T19:57:09", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 2"}
+{"ts": "2026-05-30T19:57:10", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 2"}
+{"ts": "2026-05-30T19:57:10", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 2"}
+{"ts": "2026-05-30T19:57:14", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 2"}
+{"ts": "2026-05-30T19:57:52", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 2"}
+{"ts": "2026-05-30T19:57:54", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 2"}
+{"ts": "2026-05-30T19:57:57", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 2"}
+{"ts": "2026-05-30T20:02:05", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 2"}
+{"ts": "2026-05-30T20:02:12", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 2"}
+{"ts": "2026-05-30T20:02:13", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 2"}
+{"ts": "2026-05-30T20:02:13", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 2"}
+{"ts": "2026-05-30T20:02:13", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 2"}
+{"ts": "2026-05-30T20:02:48", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.018624925827341165, 'lightgbm': 0.9813750741726587}"}
+{"ts": "2026-05-30T20:03:34", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 2"}
+{"ts": "2026-05-30T20:03:37", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 2"}
+{"ts": "2026-05-30T20:04:17", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 3"}
+{"ts": "2026-05-30T20:04:17", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 3"}
+{"ts": "2026-05-30T20:04:18", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 3"}
+{"ts": "2026-05-30T20:04:21", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 3"}
+{"ts": "2026-05-30T20:04:58", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 3"}
+{"ts": "2026-05-30T20:05:01", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 3"}
+{"ts": "2026-05-30T20:05:03", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 3"}
+{"ts": "2026-05-30T20:09:13", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 3"}
+{"ts": "2026-05-30T20:09:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 3"}
+{"ts": "2026-05-30T20:09:21", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 3"}
+{"ts": "2026-05-30T20:09:21", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 3"}
+{"ts": "2026-05-30T20:09:22", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 3"}
+{"ts": "2026-05-30T20:09:57", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}"}
+{"ts": "2026-05-30T20:10:42", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 3"}
+{"ts": "2026-05-30T20:10:44", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 3"}
+{"ts": "2026-05-30T21:50:22", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}"}
+{"ts": "2026-05-30T21:57:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 0"}
+{"ts": "2026-05-30T21:57:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 0"}
+{"ts": "2026-05-30T21:57:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 0"}
+{"ts": "2026-05-30T21:57:24", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 0"}
+{"ts": "2026-05-30T21:58:02", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 0"}
+{"ts": "2026-05-30T21:58:04", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 0"}
+{"ts": "2026-05-30T21:58:07", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 0"}
+{"ts": "2026-05-30T22:02:22", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 0"}
+{"ts": "2026-05-30T22:02:29", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 0"}
+{"ts": "2026-05-30T22:02:30", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 0"}
+{"ts": "2026-05-30T22:02:30", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 0"}
+{"ts": "2026-05-30T22:02:30", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 0"}
+{"ts": "2026-05-30T22:03:07", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}"}
+{"ts": "2026-05-30T22:03:53", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 0"}
+{"ts": "2026-05-30T22:03:55", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 0"}
+{"ts": "2026-05-30T22:04:36", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 1"}
+{"ts": "2026-05-30T22:04:36", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 1"}
+{"ts": "2026-05-30T22:04:36", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 1"}
+{"ts": "2026-05-30T22:04:41", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 1"}
+{"ts": "2026-05-30T22:05:18", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 1"}
+{"ts": "2026-05-30T22:05:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 1"}
+{"ts": "2026-05-30T22:05:23", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 1"}
+{"ts": "2026-05-30T22:09:35", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 1"}
+{"ts": "2026-05-30T22:09:42", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 1"}
+{"ts": "2026-05-30T22:09:42", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 1"}
+{"ts": "2026-05-30T22:09:42", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 1"}
+{"ts": "2026-05-30T22:09:43", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 1"}
+{"ts": "2026-05-30T22:10:19", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.014487895782069288, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 0.9855121042179307}"}
+{"ts": "2026-05-30T22:11:04", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 1"}
+{"ts": "2026-05-30T22:11:07", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 1"}
+{"ts": "2026-05-30T22:11:47", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 2"}
+{"ts": "2026-05-30T22:11:47", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 2"}
+{"ts": "2026-05-30T22:11:47", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 2"}
+{"ts": "2026-05-30T22:11:51", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 2"}
+{"ts": "2026-05-30T22:12:29", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 2"}
+{"ts": "2026-05-30T22:12:31", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 2"}
+{"ts": "2026-05-30T22:12:33", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 2"}
+{"ts": "2026-05-30T22:16:46", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 2"}
+{"ts": "2026-05-30T22:16:54", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 2"}
+{"ts": "2026-05-30T22:16:54", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 2"}
+{"ts": "2026-05-30T22:16:54", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 2"}
+{"ts": "2026-05-30T22:16:55", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 2"}
+{"ts": "2026-05-30T22:17:30", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}"}
+{"ts": "2026-05-30T22:18:14", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 2"}
+{"ts": "2026-05-30T22:18:17", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 2"}
+{"ts": "2026-05-30T22:18:58", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 3"}
+{"ts": "2026-05-30T22:18:58", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 3"}
+{"ts": "2026-05-30T22:18:58", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 3"}
+{"ts": "2026-05-30T22:19:02", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 3"}
+{"ts": "2026-05-30T22:19:39", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 3"}
+{"ts": "2026-05-30T22:19:41", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 3"}
+{"ts": "2026-05-30T22:19:44", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 3"}
+{"ts": "2026-05-30T22:23:57", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 3"}
+{"ts": "2026-05-30T22:24:04", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 3"}
+{"ts": "2026-05-30T22:24:04", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 3"}
+{"ts": "2026-05-30T22:24:04", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 3"}
+{"ts": "2026-05-30T22:24:04", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 3"}
+{"ts": "2026-05-30T22:24:41", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.05766284859599311, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 0.942337151404007}"}
+{"ts": "2026-05-30T22:25:28", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 3"}
+{"ts": "2026-05-30T22:25:30", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 3"}
+{"ts": "2026-05-30T22:26:11", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 0"}
+{"ts": "2026-05-30T22:26:11", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 0"}
+{"ts": "2026-05-30T22:26:12", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 0"}
+{"ts": "2026-05-30T22:26:14", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 0"}
+{"ts": "2026-05-30T22:26:52", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 0"}
+{"ts": "2026-05-30T22:26:54", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 0"}
+{"ts": "2026-05-30T22:26:56", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 0"}
+{"ts": "2026-05-30T22:31:05", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 0"}
+{"ts": "2026-05-30T22:31:12", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 0"}
+{"ts": "2026-05-30T22:31:12", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 0"}
+{"ts": "2026-05-30T22:31:13", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 0"}
+{"ts": "2026-05-30T22:31:13", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 0"}
+{"ts": "2026-05-30T22:31:48", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.018624925827341165, 'lightgbm': 0.9813750741726587}"}
+{"ts": "2026-05-30T22:32:32", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 0"}
+{"ts": "2026-05-30T22:32:35", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 0"}
+{"ts": "2026-05-30T22:33:15", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 1"}
+{"ts": "2026-05-30T22:33:15", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 1"}
+{"ts": "2026-05-30T22:33:15", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 1"}
+{"ts": "2026-05-30T22:33:18", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 1"}
+{"ts": "2026-05-30T22:33:55", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 1"}
+{"ts": "2026-05-30T22:33:57", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 1"}
+{"ts": "2026-05-30T22:34:00", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 1"}
+{"ts": "2026-05-30T22:38:04", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 1"}
+{"ts": "2026-05-30T22:38:11", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 1"}
+{"ts": "2026-05-30T22:38:12", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 1"}
+{"ts": "2026-05-30T22:38:12", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 1"}
+{"ts": "2026-05-30T22:38:12", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 1"}
+{"ts": "2026-05-30T22:38:47", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0032494865122032084, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 0.9967505134877968}"}
+{"ts": "2026-05-30T22:39:31", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 1"}
+{"ts": "2026-05-30T22:39:33", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 1"}
+{"ts": "2026-05-30T22:40:13", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 2"}
+{"ts": "2026-05-30T22:40:14", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 2"}
+{"ts": "2026-05-30T22:40:14", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 2"}
+{"ts": "2026-05-30T22:40:16", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 2"}
+{"ts": "2026-05-30T22:40:54", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 2"}
+{"ts": "2026-05-30T22:40:56", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 2"}
+{"ts": "2026-05-30T22:40:58", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 2"}
+{"ts": "2026-05-30T22:45:06", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 2"}
+{"ts": "2026-05-30T22:45:14", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 2"}
+{"ts": "2026-05-30T22:45:14", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 2"}
+{"ts": "2026-05-30T22:45:14", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 2"}
+{"ts": "2026-05-30T22:45:15", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 2"}
+{"ts": "2026-05-30T22:45:50", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}"}
+{"ts": "2026-05-30T22:46:34", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 2"}
+{"ts": "2026-05-30T22:46:37", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 2"}
+{"ts": "2026-05-30T22:47:17", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 3"}
+{"ts": "2026-05-30T22:47:17", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 3"}
+{"ts": "2026-05-30T22:47:17", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 3"}
+{"ts": "2026-05-30T22:47:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 3"}
+{"ts": "2026-05-30T22:47:58", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 3"}
+{"ts": "2026-05-30T22:48:00", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 3"}
+{"ts": "2026-05-30T22:48:03", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 3"}
+{"ts": "2026-05-30T22:52:11", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 3"}
+{"ts": "2026-05-30T22:52:18", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 3"}
+{"ts": "2026-05-30T22:52:19", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 3"}
+{"ts": "2026-05-30T22:52:19", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 3"}
+{"ts": "2026-05-30T22:52:19", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 3"}
+{"ts": "2026-05-30T22:52:55", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}"}
+{"ts": "2026-05-30T22:53:39", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 3"}
+{"ts": "2026-05-30T22:53:42", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 3"}
+{"ts": "2026-05-30T22:54:22", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 0"}
+{"ts": "2026-05-30T22:54:23", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 0"}
+{"ts": "2026-05-30T22:54:23", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 0"}
+{"ts": "2026-05-30T22:54:26", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 0"}
+{"ts": "2026-05-30T22:55:03", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 0"}
+{"ts": "2026-05-30T22:55:05", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 0"}
+{"ts": "2026-05-30T22:55:08", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 0"}
+{"ts": "2026-05-30T22:59:12", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 0"}
+{"ts": "2026-05-30T22:59:19", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 0"}
+{"ts": "2026-05-30T22:59:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 0"}
+{"ts": "2026-05-30T22:59:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 0"}
+{"ts": "2026-05-30T22:59:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 0"}
+{"ts": "2026-05-30T22:59:55", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}"}
+{"ts": "2026-05-30T23:00:39", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 0"}
+{"ts": "2026-05-30T23:00:42", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 0"}
+{"ts": "2026-05-30T23:01:22", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 1"}
+{"ts": "2026-05-30T23:01:22", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 1"}
+{"ts": "2026-05-30T23:01:22", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 1"}
+{"ts": "2026-05-30T23:01:25", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 1"}
+{"ts": "2026-05-30T23:02:03", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 1"}
+{"ts": "2026-05-30T23:02:05", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 1"}
+{"ts": "2026-05-30T23:02:07", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 1"}
+{"ts": "2026-05-30T23:06:12", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 1"}
+{"ts": "2026-05-30T23:06:19", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 1"}
+{"ts": "2026-05-30T23:06:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 1"}
+{"ts": "2026-05-30T23:06:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 1"}
+{"ts": "2026-05-30T23:06:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 1"}
+{"ts": "2026-05-30T23:06:55", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}"}
+{"ts": "2026-05-30T23:07:39", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 1"}
+{"ts": "2026-05-30T23:07:42", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 1"}
+{"ts": "2026-05-30T23:08:22", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 2"}
+{"ts": "2026-05-30T23:08:22", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 2"}
+{"ts": "2026-05-30T23:08:23", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 2"}
+{"ts": "2026-05-30T23:08:25", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 2"}
+{"ts": "2026-05-30T23:09:03", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 2"}
+{"ts": "2026-05-30T23:09:05", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 2"}
+{"ts": "2026-05-30T23:09:07", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 2"}
+{"ts": "2026-05-30T23:13:11", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 2"}
+{"ts": "2026-05-30T23:13:19", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 2"}
+{"ts": "2026-05-30T23:13:19", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 2"}
+{"ts": "2026-05-30T23:13:19", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 2"}
+{"ts": "2026-05-30T23:13:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 2"}
+{"ts": "2026-05-30T23:13:54", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.018624925827341165, 'lightgbm': 0.9813750741726587}"}
+{"ts": "2026-05-30T23:14:39", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 2"}
+{"ts": "2026-05-30T23:14:42", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 2"}
+{"ts": "2026-05-30T23:15:22", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training seasonal_naive on split 3"}
+{"ts": "2026-05-30T23:15:23", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training naive_drift on split 3"}
+{"ts": "2026-05-30T23:15:23", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training elastic_net on split 3"}
+{"ts": "2026-05-30T23:15:25", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training random_forest on split 3"}
+{"ts": "2026-05-30T23:16:03", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training gradient_boosting on split 3"}
+{"ts": "2026-05-30T23:16:05", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training lightgbm on split 3"}
+{"ts": "2026-05-30T23:16:08", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training quantile_gbm on split 3"}
+{"ts": "2026-05-30T23:20:12", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ets on split 3"}
+{"ts": "2026-05-30T23:20:18", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training theta on split 3"}
+{"ts": "2026-05-30T23:20:19", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training croston_sba on split 3"}
+{"ts": "2026-05-30T23:20:19", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training tsb on split 3"}
+{"ts": "2026-05-30T23:20:20", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training ensemble on split 3"}
+{"ts": "2026-05-30T23:20:54", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}"}
+{"ts": "2026-05-30T23:21:38", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_intermittent on split 3"}
+{"ts": "2026-05-30T23:21:41", "level": "INFO", "logger": "src.evaluation.backtesting", "message": "Training router_segment on split 3"}
+{"ts": "2026-05-30T23:22:57", "level": "INFO", "logger": "src.models.ensemble", "message": "Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}"}
+{"ts": "2026-05-30T23:24:21", "level": "INFO", "logger": "src.pipeline", "message": "Pipeline completed successfully in 13350.50s"}

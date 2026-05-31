@@ -1,0 +1,21 @@
+\begin{table}[h]
+\centering
+\caption{Stability Summary}
+\label{tab:stability_summary}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+model\_name & mean\_rmse & std\_rmse & worst\_rmse & cv\_rmse & worst\_fold\_degradation & scenario & rank\_std & rank\_min & rank\_max \\
+\midrule
+croston\_sba & 380.532 & 3.023 & 382.669 & 0.008 & 0.006 & time\_splits & 0.0 & 9 & 9 \\
+elastic\_net & 269.14 & 22.568 & 285.098 & 0.084 & 0.059 & time\_splits & 0.951 & 5 & 7 \\
+ensemble & 247.975 & 7.128 & 253.015 & 0.029 & 0.02 & time\_splits & 0.535 & 3 & 4 \\
+gradient\_boosting & 253.425 & 3.126 & 255.636 & 0.012 & 0.009 & time\_splits & 1.069 & 2 & 5 \\
+lightgbm & 283.943 & 47.609 & 317.608 & 0.168 & 0.119 & time\_splits & 1.215 & 4 & 8 \\
+naive\_drift & 811.272 & 18.79 & 824.559 & 0.023 & 0.016 & time\_splits & 0.0 & 10 & 10 \\
+quantile\_gbm & 245.06 & 4.902 & 248.526 & 0.02 & 0.014 & time\_splits & 0.951 & 2 & 4 \\
+random\_forest & 222.117 & 25.275 & 239.989 & 0.114 & 0.08 & time\_splits & 0.0 & 1 & 1 \\
+seasonal\_naive & 322.562 & 2.206 & 324.122 & 0.007 & 0.005 & time\_splits & 0.756 & 6 & 8 \\
+theta & 287.31 & 14.826 & 297.793 & 0.052 & 0.036 & time\_splits & 0.787 & 5 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}

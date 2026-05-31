@@ -1,0 +1,51 @@
+\begin{table}[h]
+\centering
+\caption{Diebold Mariano}
+\label{tab:diebold_mariano}
+\begin{tabular}{lrrrrrr}
+\toprule
+model\_a & model\_b & loss & n\_obs & dm\_stat & p\_value & winner \\
+\midrule
+croston\_sba & elastic\_net & se & 56 & 4.253 & 0.0 & elastic\_net \\
+croston\_sba & ensemble & se & 56 & 4.887 & 0.0 & ensemble \\
+croston\_sba & gradient\_boosting & se & 56 & 5.072 & 0.0 & gradient\_boosting \\
+croston\_sba & lightgbm & se & 56 & 3.152 & 0.003 & lightgbm \\
+croston\_sba & naive\_drift & se & 56 & -9.102 & 0.0 & croston\_sba \\
+croston\_sba & quantile\_gbm & se & 56 & 5.614 & 0.0 & quantile\_gbm \\
+croston\_sba & random\_forest & se & 56 & 5.436 & 0.0 & random\_forest \\
+croston\_sba & seasonal\_naive & se & 56 & 2.501 & 0.015 & seasonal\_naive \\
+croston\_sba & theta & se & 56 & 4.062 & 0.0 & theta \\
+elastic\_net & ensemble & se & 56 & 2.559 & 0.013 & ensemble \\
+elastic\_net & gradient\_boosting & se & 56 & 2.039 & 0.046 & gradient\_boosting \\
+elastic\_net & lightgbm & se & 56 & -1.075 & 0.287 & tie \\
+elastic\_net & naive\_drift & se & 56 & -12.824 & 0.0 & elastic\_net \\
+elastic\_net & quantile\_gbm & se & 56 & 2.729 & 0.009 & quantile\_gbm \\
+elastic\_net & random\_forest & se & 56 & 4.754 & 0.0 & random\_forest \\
+elastic\_net & seasonal\_naive & se & 56 & -3.402 & 0.001 & elastic\_net \\
+elastic\_net & theta & se & 56 & -1.271 & 0.209 & tie \\
+ensemble & gradient\_boosting & se & 56 & -1.505 & 0.138 & tie \\
+ensemble & lightgbm & se & 56 & -3.422 & 0.001 & ensemble \\
+ensemble & naive\_drift & se & 56 & -12.991 & 0.0 & ensemble \\
+ensemble & quantile\_gbm & se & 56 & 0.39 & 0.698 & tie \\
+ensemble & random\_forest & se & 56 & 3.455 & 0.001 & random\_forest \\
+ensemble & seasonal\_naive & se & 56 & -4.956 & 0.0 & ensemble \\
+ensemble & theta & se & 56 & -2.827 & 0.007 & ensemble \\
+gradient\_boosting & lightgbm & se & 56 & -2.483 & 0.016 & gradient\_boosting \\
+gradient\_boosting & naive\_drift & se & 56 & -12.658 & 0.0 & gradient\_boosting \\
+gradient\_boosting & quantile\_gbm & se & 56 & 1.341 & 0.185 & tie \\
+gradient\_boosting & random\_forest & se & 56 & 3.697 & 0.001 & random\_forest \\
+gradient\_boosting & seasonal\_naive & se & 56 & -4.69 & 0.0 & gradient\_boosting \\
+gradient\_boosting & theta & se & 56 & -2.45 & 0.018 & gradient\_boosting \\
+lightgbm & naive\_drift & se & 56 & -12.744 & 0.0 & lightgbm \\
+lightgbm & quantile\_gbm & se & 56 & 2.485 & 0.016 & quantile\_gbm \\
+lightgbm & random\_forest & se & 56 & 4.273 & 0.0 & random\_forest \\
+lightgbm & seasonal\_naive & se & 56 & -2.059 & 0.044 & lightgbm \\
+lightgbm & theta & se & 56 & -0.096 & 0.924 & tie \\
+naive\_drift & quantile\_gbm & se & 56 & 12.778 & 0.0 & quantile\_gbm \\
+naive\_drift & random\_forest & se & 56 & 13.551 & 0.0 & random\_forest \\
+naive\_drift & seasonal\_naive & se & 56 & 11.641 & 0.0 & seasonal\_naive \\
+naive\_drift & theta & se & 56 & 12.199 & 0.0 & theta \\
+quantile\_gbm & random\_forest & se & 56 & 2.826 & 0.007 & random\_forest \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,51 @@
+\begin{table}[h]
+\centering
+\caption{Diebold Mariano}
+\label{tab:diebold_mariano}
+\begin{tabular}{lrrrrrr}
+\toprule
+model\_a & model\_b & loss & n\_obs & dm\_stat & p\_value & winner \\
+\midrule
+croston\_sba & elastic\_net & se & 28 & -0.743 & 0.464 & tie \\
+croston\_sba & ensemble & se & 28 & 0.024 & 0.981 & tie \\
+croston\_sba & gradient\_boosting & se & 28 & -0.254 & 0.801 & tie \\
+croston\_sba & lightgbm & se & 28 & 0.469 & 0.643 & tie \\
+croston\_sba & naive\_drift & se & 28 & -3.874 & 0.001 & croston\_sba \\
+croston\_sba & quantile\_gbm & se & 28 & -0.202 & 0.841 & tie \\
+croston\_sba & random\_forest & se & 28 & -0.629 & 0.535 & tie \\
+croston\_sba & router\_intermittent & se & 28 & 0.79 & 0.437 & tie \\
+croston\_sba & seasonal\_naive & se & 28 & -1.503 & 0.144 & tie \\
+croston\_sba & theta & se & 28 & -0.03 & 0.976 & tie \\
+elastic\_net & ensemble & se & 28 & 2.232 & 0.034 & ensemble \\
+elastic\_net & gradient\_boosting & se & 28 & 1.271 & 0.214 & tie \\
+elastic\_net & lightgbm & se & 28 & 2.819 & 0.009 & lightgbm \\
+elastic\_net & naive\_drift & se & 28 & -4.005 & 0.0 & elastic\_net \\
+elastic\_net & quantile\_gbm & se & 28 & 1.403 & 0.172 & tie \\
+elastic\_net & random\_forest & se & 28 & 0.326 & 0.747 & tie \\
+elastic\_net & router\_intermittent & se & 28 & 2.544 & 0.017 & router\_intermittent \\
+elastic\_net & seasonal\_naive & se & 28 & -1.094 & 0.283 & tie \\
+elastic\_net & theta & se & 28 & 0.748 & 0.461 & tie \\
+ensemble & gradient\_boosting & se & 28 & -1.896 & 0.069 & tie \\
+ensemble & lightgbm & se & 28 & 2.397 & 0.024 & lightgbm \\
+ensemble & naive\_drift & se & 28 & -4.232 & 0.0 & ensemble \\
+ensemble & quantile\_gbm & se & 28 & -0.566 & 0.576 & tie \\
+ensemble & random\_forest & se & 28 & -3.246 & 0.003 & ensemble \\
+ensemble & router\_intermittent & se & 28 & 2.257 & 0.032 & router\_intermittent \\
+ensemble & seasonal\_naive & se & 28 & -1.683 & 0.104 & tie \\
+ensemble & theta & se & 28 & -0.044 & 0.965 & tie \\
+gradient\_boosting & lightgbm & se & 28 & 2.669 & 0.013 & lightgbm \\
+gradient\_boosting & naive\_drift & se & 28 & -4.197 & 0.0 & gradient\_boosting \\
+gradient\_boosting & quantile\_gbm & se & 28 & 0.153 & 0.88 & tie \\
+gradient\_boosting & random\_forest & se & 28 & -1.437 & 0.162 & tie \\
+gradient\_boosting & router\_intermittent & se & 28 & 2.91 & 0.007 & router\_intermittent \\
+gradient\_boosting & seasonal\_naive & se & 28 & -1.49 & 0.148 & tie \\
+gradient\_boosting & theta & se & 28 & 0.277 & 0.784 & tie \\
+lightgbm & naive\_drift & se & 28 & -4.286 & 0.0 & lightgbm \\
+lightgbm & quantile\_gbm & se & 28 & -1.43 & 0.164 & tie \\
+lightgbm & random\_forest & se & 28 & -3.447 & 0.002 & lightgbm \\
+lightgbm & router\_intermittent & se & 28 & 1.331 & 0.194 & tie \\
+lightgbm & seasonal\_naive & se & 28 & -2.039 & 0.051 & tie \\
+lightgbm & theta & se & 28 & -0.531 & 0.6 & tie \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,12 @@
+model_name,mean_rank
+router_intermittent,3.9375
+lightgbm,4.1875
+quantile_gbm,5.0
+ensemble,5.0
+croston_sba,5.125
+elastic_net,5.875
+gradient_boosting,6.375
+random_forest,6.625
+theta,6.875
+seasonal_naive,7.375
+naive_drift,9.625

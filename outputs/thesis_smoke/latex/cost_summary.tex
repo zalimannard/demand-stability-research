@@ -1,0 +1,21 @@
+\begin{table}[h]
+\centering
+\caption{Cost Summary}
+\label{tab:cost_summary}
+\begin{tabular}{lrrrrrrr}
+\toprule
+model\_name & mean\_total\_cost & mean\_overstock\_cost & mean\_understock\_cost & overstock\_units & understock\_units & overstock\_unit\_cost & understock\_unit\_cost \\
+\midrule
+random\_forest & 329.131 & 65.672 & 263.459 & 65.672 & 65.865 & 1.0 & 4.0 \\
+lightgbm & 351.38 & 110.194 & 241.186 & 110.194 & 60.297 & 1.0 & 4.0 \\
+ensemble & 412.567 & 65.98 & 346.587 & 65.98 & 86.647 & 1.0 & 4.0 \\
+quantile\_gbm & 422.774 & 48.054 & 374.72 & 48.054 & 93.68 & 1.0 & 4.0 \\
+theta & 433.065 & 50.702 & 382.363 & 50.702 & 95.591 & 1.0 & 4.0 \\
+gradient\_boosting & 444.816 & 59.935 & 384.881 & 59.935 & 96.22 & 1.0 & 4.0 \\
+seasonal\_naive & 542.861 & 59.006 & 483.855 & 59.006 & 120.964 & 1.0 & 4.0 \\
+elastic\_net & 674.631 & 29.222 & 645.409 & 29.222 & 161.352 & 1.0 & 4.0 \\
+croston\_sba & 679.687 & 80.204 & 599.483 & 80.204 & 149.871 & 1.0 & 4.0 \\
+naive\_drift & 762.807 & 456.949 & 305.858 & 456.949 & 76.464 & 1.0 & 4.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

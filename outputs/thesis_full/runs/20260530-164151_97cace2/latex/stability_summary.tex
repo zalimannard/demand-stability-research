@@ -1,0 +1,25 @@
+\begin{table}[h]
+\centering
+\caption{Stability Summary}
+\label{tab:stability_summary}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+model\_name & mean\_rmse & std\_rmse & worst\_rmse & cv\_rmse & worst\_fold\_degradation & scenario & rank\_std & rank\_min & rank\_max \\
+\midrule
+croston\_sba & 200.614 & 13.0 & 213.868 & 0.065 & 0.066 & time\_splits & 1.961 & 6 & 13 \\
+elastic\_net & 194.346 & 27.178 & 222.641 & 0.14 & 0.146 & time\_splits & 0.77 & 11 & 13 \\
+ensemble & 131.884 & 25.382 & 158.318 & 0.192 & 0.2 & time\_splits & 2.814 & 1 & 9 \\
+ets & 144.941 & 1.731 & 147.435 & 0.012 & 0.017 & time\_splits & 2.977 & 1 & 9 \\
+gradient\_boosting & 134.608 & 22.985 & 154.01 & 0.171 & 0.144 & time\_splits & 2.409 & 1 & 8 \\
+lightgbm & 132.104 & 25.487 & 158.318 & 0.193 & 0.198 & time\_splits & 3.131 & 1 & 11 \\
+naive\_drift & 404.19 & 55.418 & 447.524 & 0.137 & 0.107 & time\_splits & 0.0 & 14 & 14 \\
+quantile\_gbm & 149.449 & 33.923 & 196.148 & 0.227 & 0.312 & time\_splits & 1.859 & 4 & 10 \\
+random\_forest & 133.021 & 19.433 & 151.076 & 0.146 & 0.136 & time\_splits & 2.951 & 1 & 12 \\
+router\_intermittent & 132.104 & 25.487 & 158.318 & 0.193 & 0.198 & time\_splits & 3.278 & 2 & 12 \\
+router\_segment & 135.329 & 21.688 & 158.284 & 0.16 & 0.17 & time\_splits & 1.869 & 4 & 10 \\
+seasonal\_naive & 174.81 & 17.021 & 193.469 & 0.097 & 0.107 & time\_splits & 2.199 & 4 & 10 \\
+theta & 141.037 & 8.031 & 149.099 & 0.057 & 0.057 & time\_splits & 2.381 & 1 & 7 \\
+tsb & 189.925 & 6.819 & 198.332 & 0.036 & 0.044 & time\_splits & 1.989 & 5 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}

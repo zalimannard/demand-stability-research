@@ -1,0 +1,25 @@
+\begin{table}[h]
+\centering
+\caption{Bootstrap Rmse}
+\label{tab:bootstrap_rmse}
+\begin{tabular}{lrrrrrr}
+\toprule
+model\_name & metric & point\_estimate & ci\_lower & ci\_upper & bootstrap\_std & n\_series \\
+\midrule
+ensemble & rmse & 95.404 & 75.015 & 118.002 & 11.014 & 70 \\
+lightgbm & rmse & 95.521 & 73.986 & 118.841 & 11.128 & 70 \\
+router\_intermittent & rmse & 95.521 & 75.736 & 118.111 & 10.954 & 70 \\
+router\_segment & rmse & 97.64 & 77.546 & 122.787 & 11.635 & 70 \\
+random\_forest & rmse & 98.813 & 78.452 & 121.901 & 11.214 & 70 \\
+theta & rmse & 99.678 & 77.134 & 125.5 & 12.14 & 70 \\
+gradient\_boosting & rmse & 100.693 & 80.079 & 122.923 & 10.767 & 70 \\
+ets & rmse & 102.724 & 78.139 & 128.764 & 12.565 & 70 \\
+quantile\_gbm & rmse & 107.531 & 83.591 & 134.557 & 13.069 & 70 \\
+seasonal\_naive & rmse & 125.812 & 98.89 & 156.217 & 14.655 & 70 \\
+tsb & rmse & 135.001 & 103.422 & 167.694 & 16.391 & 70 \\
+croston\_sba & rmse & 141.219 & 110.022 & 175.754 & 16.983 & 70 \\
+elastic\_net & rmse & 143.632 & 114.557 & 174.969 & 15.754 & 70 \\
+naive\_drift & rmse & 280.746 & 218.042 & 352.569 & 35.571 & 70 \\
+\bottomrule
+\end{tabular}
+\end{table}

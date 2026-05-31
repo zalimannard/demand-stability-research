@@ -1,0 +1,251 @@
+2026-05-30 19:41:51,323 | INFO | src.pipeline | Starting pipeline with config /home/zalimannard/PyCharmMiscProject/configs/thesis_full.yaml
+2026-05-30 19:41:51,323 | INFO | src.pipeline | Output root: /home/zalimannard/PyCharmMiscProject/outputs/thesis_full/runs/20260530-164151_97cace2
+2026-05-30 19:41:51,323 | INFO | src.data.loader | Loading M5 dataset from /home/zalimannard/PyCharmMiscProject/dataset (aggregation_level=dept_store)
+2026-05-30 19:41:51,323 | INFO | src.data.m5 | Reading M5 CSV files from /home/zalimannard/PyCharmMiscProject/dataset ...
+2026-05-30 19:41:54,607 | INFO | src.data.m5 | CSV files loaded. Melting to long format (30490 rows × 1913 day-columns) ...
+2026-05-30 19:42:30,773 | INFO | src.data.m5 | Aggregating to dept_store level ...
+2026-05-30 19:42:48,051 | INFO | src.data.m5 | Aggregation done: 70 series.
+2026-05-30 19:42:48,051 | INFO | src.data.m5 | Dataset ready: 70 series, 133910 rows.
+2026-05-30 19:42:49,722 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 0
+2026-05-30 19:42:49,989 | INFO | src.evaluation.backtesting | Training naive_drift on split 0
+2026-05-30 19:42:50,277 | INFO | src.evaluation.backtesting | Training elastic_net on split 0
+2026-05-30 19:42:53,954 | INFO | src.evaluation.backtesting | Training random_forest on split 0
+2026-05-30 19:43:31,721 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 0
+2026-05-30 19:43:33,936 | INFO | src.evaluation.backtesting | Training lightgbm on split 0
+2026-05-30 19:43:36,631 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 0
+2026-05-30 19:47:44,000 | INFO | src.evaluation.backtesting | Training ets on split 0
+2026-05-30 19:47:51,596 | INFO | src.evaluation.backtesting | Training theta on split 0
+2026-05-30 19:47:52,290 | INFO | src.evaluation.backtesting | Training croston_sba on split 0
+2026-05-30 19:47:52,586 | INFO | src.evaluation.backtesting | Training tsb on split 0
+2026-05-30 19:47:52,882 | INFO | src.evaluation.backtesting | Training ensemble on split 0
+2026-05-30 19:48:28,311 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}
+2026-05-30 19:49:13,440 | INFO | src.evaluation.backtesting | Training router_intermittent on split 0
+2026-05-30 19:49:16,201 | INFO | src.evaluation.backtesting | Training router_segment on split 0
+2026-05-30 19:49:56,758 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 1
+2026-05-30 19:49:57,025 | INFO | src.evaluation.backtesting | Training naive_drift on split 1
+2026-05-30 19:49:57,311 | INFO | src.evaluation.backtesting | Training elastic_net on split 1
+2026-05-30 19:50:00,381 | INFO | src.evaluation.backtesting | Training random_forest on split 1
+2026-05-30 19:50:38,182 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 1
+2026-05-30 19:50:40,442 | INFO | src.evaluation.backtesting | Training lightgbm on split 1
+2026-05-30 19:50:43,129 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 1
+2026-05-30 19:54:54,934 | INFO | src.evaluation.backtesting | Training ets on split 1
+2026-05-30 19:55:02,733 | INFO | src.evaluation.backtesting | Training theta on split 1
+2026-05-30 19:55:03,484 | INFO | src.evaluation.backtesting | Training croston_sba on split 1
+2026-05-30 19:55:03,793 | INFO | src.evaluation.backtesting | Training tsb on split 1
+2026-05-30 19:55:04,099 | INFO | src.evaluation.backtesting | Training ensemble on split 1
+2026-05-30 19:55:41,033 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}
+2026-05-30 19:56:26,417 | INFO | src.evaluation.backtesting | Training router_intermittent on split 1
+2026-05-30 19:56:29,174 | INFO | src.evaluation.backtesting | Training router_segment on split 1
+2026-05-30 19:57:09,840 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 2
+2026-05-30 19:57:10,130 | INFO | src.evaluation.backtesting | Training naive_drift on split 2
+2026-05-30 19:57:10,421 | INFO | src.evaluation.backtesting | Training elastic_net on split 2
+2026-05-30 19:57:14,008 | INFO | src.evaluation.backtesting | Training random_forest on split 2
+2026-05-30 19:57:52,041 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 2
+2026-05-30 19:57:54,412 | INFO | src.evaluation.backtesting | Training lightgbm on split 2
+2026-05-30 19:57:57,134 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 2
+2026-05-30 20:02:05,443 | INFO | src.evaluation.backtesting | Training ets on split 2
+2026-05-30 20:02:12,520 | INFO | src.evaluation.backtesting | Training theta on split 2
+2026-05-30 20:02:13,215 | INFO | src.evaluation.backtesting | Training croston_sba on split 2
+2026-05-30 20:02:13,513 | INFO | src.evaluation.backtesting | Training tsb on split 2
+2026-05-30 20:02:13,806 | INFO | src.evaluation.backtesting | Training ensemble on split 2
+2026-05-30 20:02:48,857 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.018624925827341165, 'lightgbm': 0.9813750741726587}
+2026-05-30 20:03:34,268 | INFO | src.evaluation.backtesting | Training router_intermittent on split 2
+2026-05-30 20:03:37,015 | INFO | src.evaluation.backtesting | Training router_segment on split 2
+2026-05-30 20:04:17,467 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 3
+2026-05-30 20:04:17,739 | INFO | src.evaluation.backtesting | Training naive_drift on split 3
+2026-05-30 20:04:18,026 | INFO | src.evaluation.backtesting | Training elastic_net on split 3
+2026-05-30 20:04:21,197 | INFO | src.evaluation.backtesting | Training random_forest on split 3
+2026-05-30 20:04:58,976 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 3
+2026-05-30 20:05:01,194 | INFO | src.evaluation.backtesting | Training lightgbm on split 3
+2026-05-30 20:05:03,867 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 3
+2026-05-30 20:09:13,617 | INFO | src.evaluation.backtesting | Training ets on split 3
+2026-05-30 20:09:20,851 | INFO | src.evaluation.backtesting | Training theta on split 3
+2026-05-30 20:09:21,557 | INFO | src.evaluation.backtesting | Training croston_sba on split 3
+2026-05-30 20:09:21,909 | INFO | src.evaluation.backtesting | Training tsb on split 3
+2026-05-30 20:09:22,203 | INFO | src.evaluation.backtesting | Training ensemble on split 3
+2026-05-30 20:09:57,581 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}
+2026-05-30 20:10:42,149 | INFO | src.evaluation.backtesting | Training router_intermittent on split 3
+2026-05-30 20:10:44,937 | INFO | src.evaluation.backtesting | Training router_segment on split 3
+2026-05-30 21:50:22,098 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}
+2026-05-30 21:57:20,316 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 0
+2026-05-30 21:57:20,408 | INFO | src.evaluation.backtesting | Training naive_drift on split 0
+2026-05-30 21:57:20,514 | INFO | src.evaluation.backtesting | Training elastic_net on split 0
+2026-05-30 21:57:24,303 | INFO | src.evaluation.backtesting | Training random_forest on split 0
+2026-05-30 21:58:02,546 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 0
+2026-05-30 21:58:04,607 | INFO | src.evaluation.backtesting | Training lightgbm on split 0
+2026-05-30 21:58:07,037 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 0
+2026-05-30 22:02:22,893 | INFO | src.evaluation.backtesting | Training ets on split 0
+2026-05-30 22:02:29,986 | INFO | src.evaluation.backtesting | Training theta on split 0
+2026-05-30 22:02:30,506 | INFO | src.evaluation.backtesting | Training croston_sba on split 0
+2026-05-30 22:02:30,622 | INFO | src.evaluation.backtesting | Training tsb on split 0
+2026-05-30 22:02:30,736 | INFO | src.evaluation.backtesting | Training ensemble on split 0
+2026-05-30 22:03:07,501 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}
+2026-05-30 22:03:53,344 | INFO | src.evaluation.backtesting | Training router_intermittent on split 0
+2026-05-30 22:03:55,901 | INFO | src.evaluation.backtesting | Training router_segment on split 0
+2026-05-30 22:04:36,594 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 1
+2026-05-30 22:04:36,685 | INFO | src.evaluation.backtesting | Training naive_drift on split 1
+2026-05-30 22:04:36,791 | INFO | src.evaluation.backtesting | Training elastic_net on split 1
+2026-05-30 22:04:41,051 | INFO | src.evaluation.backtesting | Training random_forest on split 1
+2026-05-30 22:05:18,872 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 1
+2026-05-30 22:05:20,937 | INFO | src.evaluation.backtesting | Training lightgbm on split 1
+2026-05-30 22:05:23,431 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 1
+2026-05-30 22:09:35,183 | INFO | src.evaluation.backtesting | Training ets on split 1
+2026-05-30 22:09:42,316 | INFO | src.evaluation.backtesting | Training theta on split 1
+2026-05-30 22:09:42,841 | INFO | src.evaluation.backtesting | Training croston_sba on split 1
+2026-05-30 22:09:42,955 | INFO | src.evaluation.backtesting | Training tsb on split 1
+2026-05-30 22:09:43,067 | INFO | src.evaluation.backtesting | Training ensemble on split 1
+2026-05-30 22:10:19,112 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.014487895782069288, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 0.9855121042179307}
+2026-05-30 22:11:04,956 | INFO | src.evaluation.backtesting | Training router_intermittent on split 1
+2026-05-30 22:11:07,393 | INFO | src.evaluation.backtesting | Training router_segment on split 1
+2026-05-30 22:11:47,604 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 2
+2026-05-30 22:11:47,766 | INFO | src.evaluation.backtesting | Training naive_drift on split 2
+2026-05-30 22:11:47,873 | INFO | src.evaluation.backtesting | Training elastic_net on split 2
+2026-05-30 22:11:51,496 | INFO | src.evaluation.backtesting | Training random_forest on split 2
+2026-05-30 22:12:29,046 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 2
+2026-05-30 22:12:31,063 | INFO | src.evaluation.backtesting | Training lightgbm on split 2
+2026-05-30 22:12:33,499 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 2
+2026-05-30 22:16:46,982 | INFO | src.evaluation.backtesting | Training ets on split 2
+2026-05-30 22:16:54,325 | INFO | src.evaluation.backtesting | Training theta on split 2
+2026-05-30 22:16:54,833 | INFO | src.evaluation.backtesting | Training croston_sba on split 2
+2026-05-30 22:16:54,950 | INFO | src.evaluation.backtesting | Training tsb on split 2
+2026-05-30 22:16:55,062 | INFO | src.evaluation.backtesting | Training ensemble on split 2
+2026-05-30 22:17:30,296 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}
+2026-05-30 22:18:14,923 | INFO | src.evaluation.backtesting | Training router_intermittent on split 2
+2026-05-30 22:18:17,398 | INFO | src.evaluation.backtesting | Training router_segment on split 2
+2026-05-30 22:18:58,206 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 3
+2026-05-30 22:18:58,297 | INFO | src.evaluation.backtesting | Training naive_drift on split 3
+2026-05-30 22:18:58,405 | INFO | src.evaluation.backtesting | Training elastic_net on split 3
+2026-05-30 22:19:02,375 | INFO | src.evaluation.backtesting | Training random_forest on split 3
+2026-05-30 22:19:39,952 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 3
+2026-05-30 22:19:41,891 | INFO | src.evaluation.backtesting | Training lightgbm on split 3
+2026-05-30 22:19:44,296 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 3
+2026-05-30 22:23:57,132 | INFO | src.evaluation.backtesting | Training ets on split 3
+2026-05-30 22:24:04,134 | INFO | src.evaluation.backtesting | Training theta on split 3
+2026-05-30 22:24:04,669 | INFO | src.evaluation.backtesting | Training croston_sba on split 3
+2026-05-30 22:24:04,786 | INFO | src.evaluation.backtesting | Training tsb on split 3
+2026-05-30 22:24:04,903 | INFO | src.evaluation.backtesting | Training ensemble on split 3
+2026-05-30 22:24:41,614 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.05766284859599311, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 0.942337151404007}
+2026-05-30 22:25:28,505 | INFO | src.evaluation.backtesting | Training router_intermittent on split 3
+2026-05-30 22:25:30,962 | INFO | src.evaluation.backtesting | Training router_segment on split 3
+2026-05-30 22:26:11,791 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 0
+2026-05-30 22:26:11,940 | INFO | src.evaluation.backtesting | Training naive_drift on split 0
+2026-05-30 22:26:12,168 | INFO | src.evaluation.backtesting | Training elastic_net on split 0
+2026-05-30 22:26:14,837 | INFO | src.evaluation.backtesting | Training random_forest on split 0
+2026-05-30 22:26:52,403 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 0
+2026-05-30 22:26:54,470 | INFO | src.evaluation.backtesting | Training lightgbm on split 0
+2026-05-30 22:26:56,973 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 0
+2026-05-30 22:31:05,220 | INFO | src.evaluation.backtesting | Training ets on split 0
+2026-05-30 22:31:12,402 | INFO | src.evaluation.backtesting | Training theta on split 0
+2026-05-30 22:31:12,965 | INFO | src.evaluation.backtesting | Training croston_sba on split 0
+2026-05-30 22:31:13,138 | INFO | src.evaluation.backtesting | Training tsb on split 0
+2026-05-30 22:31:13,309 | INFO | src.evaluation.backtesting | Training ensemble on split 0
+2026-05-30 22:31:48,412 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.018624925827341165, 'lightgbm': 0.9813750741726587}
+2026-05-30 22:32:32,717 | INFO | src.evaluation.backtesting | Training router_intermittent on split 0
+2026-05-30 22:32:35,244 | INFO | src.evaluation.backtesting | Training router_segment on split 0
+2026-05-30 22:33:15,319 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 1
+2026-05-30 22:33:15,468 | INFO | src.evaluation.backtesting | Training naive_drift on split 1
+2026-05-30 22:33:15,632 | INFO | src.evaluation.backtesting | Training elastic_net on split 1
+2026-05-30 22:33:18,131 | INFO | src.evaluation.backtesting | Training random_forest on split 1
+2026-05-30 22:33:55,507 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 1
+2026-05-30 22:33:57,527 | INFO | src.evaluation.backtesting | Training lightgbm on split 1
+2026-05-30 22:34:00,010 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 1
+2026-05-30 22:38:04,791 | INFO | src.evaluation.backtesting | Training ets on split 1
+2026-05-30 22:38:11,835 | INFO | src.evaluation.backtesting | Training theta on split 1
+2026-05-30 22:38:12,399 | INFO | src.evaluation.backtesting | Training croston_sba on split 1
+2026-05-30 22:38:12,571 | INFO | src.evaluation.backtesting | Training tsb on split 1
+2026-05-30 22:38:12,741 | INFO | src.evaluation.backtesting | Training ensemble on split 1
+2026-05-30 22:38:47,368 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0032494865122032084, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 0.9967505134877968}
+2026-05-30 22:39:31,257 | INFO | src.evaluation.backtesting | Training router_intermittent on split 1
+2026-05-30 22:39:33,783 | INFO | src.evaluation.backtesting | Training router_segment on split 1
+2026-05-30 22:40:13,959 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 2
+2026-05-30 22:40:14,110 | INFO | src.evaluation.backtesting | Training naive_drift on split 2
+2026-05-30 22:40:14,276 | INFO | src.evaluation.backtesting | Training elastic_net on split 2
+2026-05-30 22:40:16,587 | INFO | src.evaluation.backtesting | Training random_forest on split 2
+2026-05-30 22:40:54,120 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 2
+2026-05-30 22:40:56,168 | INFO | src.evaluation.backtesting | Training lightgbm on split 2
+2026-05-30 22:40:58,720 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 2
+2026-05-30 22:45:06,873 | INFO | src.evaluation.backtesting | Training ets on split 2
+2026-05-30 22:45:14,105 | INFO | src.evaluation.backtesting | Training theta on split 2
+2026-05-30 22:45:14,674 | INFO | src.evaluation.backtesting | Training croston_sba on split 2
+2026-05-30 22:45:14,852 | INFO | src.evaluation.backtesting | Training tsb on split 2
+2026-05-30 22:45:15,024 | INFO | src.evaluation.backtesting | Training ensemble on split 2
+2026-05-30 22:45:50,257 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}
+2026-05-30 22:46:34,676 | INFO | src.evaluation.backtesting | Training router_intermittent on split 2
+2026-05-30 22:46:37,240 | INFO | src.evaluation.backtesting | Training router_segment on split 2
+2026-05-30 22:47:17,622 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 3
+2026-05-30 22:47:17,777 | INFO | src.evaluation.backtesting | Training naive_drift on split 3
+2026-05-30 22:47:17,967 | INFO | src.evaluation.backtesting | Training elastic_net on split 3
+2026-05-30 22:47:20,810 | INFO | src.evaluation.backtesting | Training random_forest on split 3
+2026-05-30 22:47:58,453 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 3
+2026-05-30 22:48:00,530 | INFO | src.evaluation.backtesting | Training lightgbm on split 3
+2026-05-30 22:48:03,036 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 3
+2026-05-30 22:52:11,921 | INFO | src.evaluation.backtesting | Training ets on split 3
+2026-05-30 22:52:18,819 | INFO | src.evaluation.backtesting | Training theta on split 3
+2026-05-30 22:52:19,389 | INFO | src.evaluation.backtesting | Training croston_sba on split 3
+2026-05-30 22:52:19,565 | INFO | src.evaluation.backtesting | Training tsb on split 3
+2026-05-30 22:52:19,738 | INFO | src.evaluation.backtesting | Training ensemble on split 3
+2026-05-30 22:52:55,003 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}
+2026-05-30 22:53:39,621 | INFO | src.evaluation.backtesting | Training router_intermittent on split 3
+2026-05-30 22:53:42,153 | INFO | src.evaluation.backtesting | Training router_segment on split 3
+2026-05-30 22:54:22,829 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 0
+2026-05-30 22:54:23,097 | INFO | src.evaluation.backtesting | Training naive_drift on split 0
+2026-05-30 22:54:23,385 | INFO | src.evaluation.backtesting | Training elastic_net on split 0
+2026-05-30 22:54:26,086 | INFO | src.evaluation.backtesting | Training random_forest on split 0
+2026-05-30 22:55:03,600 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 0
+2026-05-30 22:55:05,786 | INFO | src.evaluation.backtesting | Training lightgbm on split 0
+2026-05-30 22:55:08,459 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 0
+2026-05-30 22:59:12,043 | INFO | src.evaluation.backtesting | Training ets on split 0
+2026-05-30 22:59:19,340 | INFO | src.evaluation.backtesting | Training theta on split 0
+2026-05-30 22:59:20,020 | INFO | src.evaluation.backtesting | Training croston_sba on split 0
+2026-05-30 22:59:20,313 | INFO | src.evaluation.backtesting | Training tsb on split 0
+2026-05-30 22:59:20,603 | INFO | src.evaluation.backtesting | Training ensemble on split 0
+2026-05-30 22:59:55,147 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}
+2026-05-30 23:00:39,423 | INFO | src.evaluation.backtesting | Training router_intermittent on split 0
+2026-05-30 23:00:42,243 | INFO | src.evaluation.backtesting | Training router_segment on split 0
+2026-05-30 23:01:22,430 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 1
+2026-05-30 23:01:22,698 | INFO | src.evaluation.backtesting | Training naive_drift on split 1
+2026-05-30 23:01:22,984 | INFO | src.evaluation.backtesting | Training elastic_net on split 1
+2026-05-30 23:01:25,629 | INFO | src.evaluation.backtesting | Training random_forest on split 1
+2026-05-30 23:02:03,087 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 1
+2026-05-30 23:02:05,301 | INFO | src.evaluation.backtesting | Training lightgbm on split 1
+2026-05-30 23:02:07,955 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 1
+2026-05-30 23:06:12,340 | INFO | src.evaluation.backtesting | Training ets on split 1
+2026-05-30 23:06:19,335 | INFO | src.evaluation.backtesting | Training theta on split 1
+2026-05-30 23:06:20,023 | INFO | src.evaluation.backtesting | Training croston_sba on split 1
+2026-05-30 23:06:20,314 | INFO | src.evaluation.backtesting | Training tsb on split 1
+2026-05-30 23:06:20,603 | INFO | src.evaluation.backtesting | Training ensemble on split 1
+2026-05-30 23:06:55,283 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}
+2026-05-30 23:07:39,544 | INFO | src.evaluation.backtesting | Training router_intermittent on split 1
+2026-05-30 23:07:42,251 | INFO | src.evaluation.backtesting | Training router_segment on split 1
+2026-05-30 23:08:22,553 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 2
+2026-05-30 23:08:22,823 | INFO | src.evaluation.backtesting | Training naive_drift on split 2
+2026-05-30 23:08:23,110 | INFO | src.evaluation.backtesting | Training elastic_net on split 2
+2026-05-30 23:08:25,585 | INFO | src.evaluation.backtesting | Training random_forest on split 2
+2026-05-30 23:09:03,095 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 2
+2026-05-30 23:09:05,297 | INFO | src.evaluation.backtesting | Training lightgbm on split 2
+2026-05-30 23:09:07,978 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 2
+2026-05-30 23:13:11,669 | INFO | src.evaluation.backtesting | Training ets on split 2
+2026-05-30 23:13:19,023 | INFO | src.evaluation.backtesting | Training theta on split 2
+2026-05-30 23:13:19,707 | INFO | src.evaluation.backtesting | Training croston_sba on split 2
+2026-05-30 23:13:19,999 | INFO | src.evaluation.backtesting | Training tsb on split 2
+2026-05-30 23:13:20,290 | INFO | src.evaluation.backtesting | Training ensemble on split 2
+2026-05-30 23:13:54,904 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.018624925827341165, 'lightgbm': 0.9813750741726587}
+2026-05-30 23:14:39,440 | INFO | src.evaluation.backtesting | Training router_intermittent on split 2
+2026-05-30 23:14:42,202 | INFO | src.evaluation.backtesting | Training router_segment on split 2
+2026-05-30 23:15:22,812 | INFO | src.evaluation.backtesting | Training seasonal_naive on split 3
+2026-05-30 23:15:23,081 | INFO | src.evaluation.backtesting | Training naive_drift on split 3
+2026-05-30 23:15:23,434 | INFO | src.evaluation.backtesting | Training elastic_net on split 3
+2026-05-30 23:15:25,759 | INFO | src.evaluation.backtesting | Training random_forest on split 3
+2026-05-30 23:16:03,343 | INFO | src.evaluation.backtesting | Training gradient_boosting on split 3
+2026-05-30 23:16:05,539 | INFO | src.evaluation.backtesting | Training lightgbm on split 3
+2026-05-30 23:16:08,184 | INFO | src.evaluation.backtesting | Training quantile_gbm on split 3
+2026-05-30 23:20:12,228 | INFO | src.evaluation.backtesting | Training ets on split 3
+2026-05-30 23:20:18,729 | INFO | src.evaluation.backtesting | Training theta on split 3
+2026-05-30 23:20:19,422 | INFO | src.evaluation.backtesting | Training croston_sba on split 3
+2026-05-30 23:20:19,716 | INFO | src.evaluation.backtesting | Training tsb on split 3
+2026-05-30 23:20:20,003 | INFO | src.evaluation.backtesting | Training ensemble on split 3
+2026-05-30 23:20:54,581 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}
+2026-05-30 23:21:38,530 | INFO | src.evaluation.backtesting | Training router_intermittent on split 3
+2026-05-30 23:21:41,277 | INFO | src.evaluation.backtesting | Training router_segment on split 3
+2026-05-30 23:22:57,396 | INFO | src.models.ensemble | Stacking weights: {'elastic_net': 0.0, 'random_forest': 0.0, 'gradient_boosting': 0.0, 'lightgbm': 1.0}
+2026-05-30 23:24:21,916 | INFO | src.pipeline | Pipeline completed successfully in 13350.50s

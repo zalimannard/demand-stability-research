@@ -1,0 +1,12 @@
+model_name,cv_rmse,worst_fold_degradation,mean_rank,rank_position,c_top_rank,cv_median,c_cv_below_median,c_worst_fold,volatile_rel_degradation,c_volatile_robust,conditions_met,practically_stable
+lightgbm,0.0,0.0,4.1875,2,True,0.0,True,True,0.011369108680963136,True,4,True
+router_intermittent,0.0,0.0,3.9375,1,True,0.0,True,True,0.015268048575498848,True,4,True
+croston_sba,0.0,0.0,5.125,5,False,0.0,True,True,0.027427804465791013,True,3,False
+elastic_net,0.0,0.0,5.875,6,False,0.0,True,True,0.028298147712664815,True,3,False
+ensemble,0.0,0.0,5.0,4,False,0.0,True,True,0.005415440875018762,True,3,False
+gradient_boosting,0.0,0.0,6.375,7,False,0.0,True,True,0.012064198730692184,True,3,False
+quantile_gbm,0.0,0.0,5.0,3,True,0.0,True,True,0.06739543017860668,False,3,False
+random_forest,0.0,0.0,6.625,8,False,0.0,True,True,0.019745609006190126,True,3,False
+seasonal_naive,0.0,0.0,7.375,10,False,0.0,True,True,0.03458831996693218,True,3,False
+theta,0.0,0.0,6.875,9,False,0.0,True,True,0.04712112087474745,True,3,False
+naive_drift,0.0,0.0,9.625,11,False,0.0,True,True,0.05587039844470581,False,2,False

@@ -1,0 +1,12 @@
+model_name,baseline_rmse,peak_rmse,recovered_step,max_step_observed,still_recovering,shock_kind,shock_magnitude
+elastic_net,14.399466856466072,21.793797642148363,1,27,False,level_shift,0.3
+croston_sba,10.778438349029772,18.683111969201097,6,27,False,level_shift,0.3
+theta,10.599063917586557,19.638090822179823,6,27,False,level_shift,0.3
+naive_drift,15.91847077940191,27.156907836719142,7,27,False,level_shift,0.3
+gradient_boosting,15.11127110319606,22.450256794234843,11,27,False,level_shift,0.3
+lightgbm,14.644532700676319,22.010708252098127,11,27,False,level_shift,0.3
+quantile_gbm,14.936190415622603,22.233043315953235,11,27,False,level_shift,0.3
+ensemble,14.838734899042544,22.16611442700575,11,27,False,level_shift,0.3
+random_forest,15.189019369485345,22.322697492171137,11,27,False,level_shift,0.3
+router_intermittent,14.216228795941008,21.99255259883894,11,27,False,level_shift,0.3
+seasonal_naive,14.703145290219394,23.988249172514134,13,27,False,level_shift,0.3

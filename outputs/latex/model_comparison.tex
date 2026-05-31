@@ -1,0 +1,22 @@
+\begin{table}[h]
+\centering
+\caption{Model Comparison}
+\label{tab:model_comparison}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+model\_name & mean\_mae & mean\_rmse & mean\_mape & mean\_smape & std\_rmse & std\_mae & mean\_mase & std\_mase & cv\_rmse \\
+\midrule
+router\_intermittent & 6.172 & 11.504 & 387.448 & 34.677 & 0.0 & 0.0 & 0.73 & 0.0 & 0.0 \\
+lightgbm & 6.189 & 11.593 & 397.69 & 34.099 & 0.0 & 0.0 & 0.732 & 0.0 & 0.0 \\
+ensemble & 6.217 & 11.722 & 403.896 & 33.987 & 0.0 & 0.0 & 0.736 & 0.0 & 0.0 \\
+croston\_sba & 8.448 & 11.729 & 347.806 & 44.233 & 0.0 & 0.0 & 1.017 & 0.0 & 0.0 \\
+theta & 7.756 & 11.734 & 362.514 & 40.953 & 0.0 & 0.0 & 0.927 & 0.0 & 0.0 \\
+quantile\_gbm & 6.809 & 11.785 & 404.175 & 36.079 & 0.0 & 0.0 & 0.807 & 0.0 & 0.0 \\
+gradient\_boosting & 6.21 & 11.807 & 405.654 & 33.942 & 0.0 & 0.0 & 0.737 & 0.0 & 0.0 \\
+random\_forest & 6.485 & 11.919 & 409.351 & 34.801 & 0.0 & 0.0 & 0.766 & 0.0 & 0.0 \\
+elastic\_net & 6.676 & 11.96 & 415.96 & 35.405 & 0.0 & 0.0 & 0.796 & 0.0 & 0.0 \\
+seasonal\_naive & 7.146 & 12.477 & 386.516 & 39.041 & 0.0 & 0.0 & 0.85 & 0.0 & 0.0 \\
+naive\_drift & 9.732 & 15.095 & 471.648 & 42.425 & 0.0 & 0.0 & 1.112 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

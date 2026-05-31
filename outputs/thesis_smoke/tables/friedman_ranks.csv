@@ -1,0 +1,11 @@
+model_name,mean_rank
+random_forest,2.466666666666667
+theta,2.466666666666667
+lightgbm,4.033333333333333
+quantile_gbm,4.233333333333333
+ensemble,5.1
+gradient_boosting,6.166666666666667
+seasonal_naive,6.266666666666667
+elastic_net,6.866666666666666
+croston_sba,7.733333333333333
+naive_drift,9.666666666666666

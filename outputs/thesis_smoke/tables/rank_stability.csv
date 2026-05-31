@@ -1,0 +1,11 @@
+model_name,rank_std,rank_min,rank_max
+croston_sba,0.0,9,9
+elastic_net,0.9511897312113418,5,7
+ensemble,0.5345224838248488,3,4
+gradient_boosting,1.0690449676496976,2,5
+lightgbm,1.214985792587912,4,8
+naive_drift,0.0,10,10
+quantile_gbm,0.951189731211342,2,4
+random_forest,0.0,1,1
+seasonal_naive,0.7559289460184545,6,8
+theta,0.7867957924694431,5,7

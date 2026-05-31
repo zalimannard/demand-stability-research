@@ -1,0 +1,22 @@
+\begin{table}[h]
+\centering
+\caption{Practical Stability}
+\label{tab:practical_stability}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+model\_name & cv\_rmse & worst\_fold\_degradation & mean\_rank & rank\_position & c\_top\_rank & cv\_median & c\_cv\_below\_median & c\_worst\_fold & volatile\_rel\_degradation & c\_volatile\_robust & conditions\_met & practically\_stable \\
+\midrule
+lightgbm & 0.0 & 0.0 & 4.188 & 2 & True & 0.0 & True & True & 0.011 & True & 4 & True \\
+router\_intermittent & 0.0 & 0.0 & 3.938 & 1 & True & 0.0 & True & True & 0.015 & True & 4 & True \\
+croston\_sba & 0.0 & 0.0 & 5.125 & 5 & False & 0.0 & True & True & 0.027 & True & 3 & False \\
+elastic\_net & 0.0 & 0.0 & 5.875 & 6 & False & 0.0 & True & True & 0.028 & True & 3 & False \\
+ensemble & 0.0 & 0.0 & 5.0 & 4 & False & 0.0 & True & True & 0.005 & True & 3 & False \\
+gradient\_boosting & 0.0 & 0.0 & 6.375 & 7 & False & 0.0 & True & True & 0.012 & True & 3 & False \\
+quantile\_gbm & 0.0 & 0.0 & 5.0 & 3 & True & 0.0 & True & True & 0.067 & False & 3 & False \\
+random\_forest & 0.0 & 0.0 & 6.625 & 8 & False & 0.0 & True & True & 0.02 & True & 3 & False \\
+seasonal\_naive & 0.0 & 0.0 & 7.375 & 10 & False & 0.0 & True & True & 0.035 & True & 3 & False \\
+theta & 0.0 & 0.0 & 6.875 & 9 & False & 0.0 & True & True & 0.047 & True & 3 & False \\
+naive\_drift & 0.0 & 0.0 & 9.625 & 11 & False & 0.0 & True & True & 0.056 & False & 2 & False \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,10 @@
+model_name,wrmsse,source
+Naive,1.752,M5 paper Table 4
+Seasonal Naive (sNaive),1.151,M5 paper Table 4
+ETS (statsmodels),1.024,M5 paper Table 4
+ARIMA (auto),1.074,M5 paper Table 4
+Exp. smoothing top-down,0.806,M5 paper Table 4
+LGBM (top-1 single),0.606,M5 winner write-up
+Top-1 ensemble,0.52,M5 paper Table 5
+Top-50 average,0.56,M5 paper Section 5.1
+Top-100 average,0.58,M5 paper Section 5.1

@@ -9,7 +9,6 @@ __pycache__/
 .coverage
 .coverage.*
 htmlcov/
-outputs/
 /data/processed/*
 !/data/processed/.gitkeep
 data/raw/m5/

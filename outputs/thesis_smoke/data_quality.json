@@ -1,0 +1,12 @@
+{
+  "n_series": 30,
+  "zero_ratio": 0.0021780798048440493,
+  "mean_length": 1913.0,
+  "median_length": 1913.0,
+  "taxonomy": {
+    "smooth": 30,
+    "intermittent": 0,
+    "erratic": 0,
+    "lumpy": 0
+  }
+}

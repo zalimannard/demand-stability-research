@@ -1,0 +1,9 @@
+{
+  "alpha": 0.1,
+  "target_coverage": 0.9,
+  "empirical_coverage": 0.8668367346938776,
+  "coverage_gap": -0.03316326530612246,
+  "mean_width": 270.91716233119666,
+  "point_model": "lightgbm",
+  "n_calibration": 10220
+}

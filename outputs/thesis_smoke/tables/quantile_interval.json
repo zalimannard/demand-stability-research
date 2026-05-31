@@ -1,0 +1,7 @@
+{
+  "interval_lower": 0.1,
+  "interval_upper": 0.9,
+  "empirical_coverage": 0.7928571428571428,
+  "mean_width": 461.6718121529392,
+  "n_observations": 840
+}

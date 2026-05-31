@@ -1,0 +1,25 @@
+\begin{table}[h]
+\centering
+\caption{Practical Stability}
+\label{tab:practical_stability}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+model\_name & cv\_rmse & worst\_fold\_degradation & mean\_rank & rank\_position & c\_top\_rank & cv\_median & c\_cv\_below\_median & c\_worst\_fold & volatile\_rel\_degradation & c\_volatile\_robust & conditions\_met & practically\_stable \\
+\midrule
+theta & 0.057 & 0.057 & 4.557 & 1 & True & 0.143 & True & True & 0.004 & True & 4 & True \\
+ets & 0.012 & 0.017 & 5.314 & 6 & False & 0.143 & True & True & 0.002 & True & 3 & False \\
+tsb & 0.036 & 0.044 & 9.686 & 10 & False & 0.143 & True & True & -0.0 & True & 3 & False \\
+croston\_sba & 0.065 & 0.066 & 10.543 & 12 & False & 0.143 & True & True & -0.0 & True & 3 & False \\
+seasonal\_naive & 0.097 & 0.107 & 10.443 & 11 & False & 0.143 & True & True & 0.001 & True & 3 & False \\
+naive\_drift & 0.137 & 0.107 & 13.743 & 14 & False & 0.143 & True & True & 0.01 & True & 3 & False \\
+elastic\_net & 0.14 & 0.146 & 11.671 & 13 & False & 0.143 & True & True & 0.085 & False & 2 & False \\
+random\_forest & 0.146 & 0.136 & 5.579 & 7 & False & 0.143 & False & True & 0.056 & False & 1 & False \\
+router\_segment & 0.16 & 0.17 & 4.65 & 2 & True & 0.143 & False & False & 0.1 & False & 1 & False \\
+gradient\_boosting & 0.171 & 0.144 & 7.4 & 9 & False & 0.143 & False & True & 0.051 & False & 1 & False \\
+ensemble & 0.192 & 0.2 & 4.686 & 3 & True & 0.143 & False & False & 0.146 & False & 1 & False \\
+quantile\_gbm & 0.227 & 0.312 & 6.943 & 8 & False & 0.143 & False & False & 0.047 & True & 1 & False \\
+lightgbm & 0.193 & 0.198 & 4.893 & 4 & False & 0.143 & False & False & 0.149 & False & 0 & False \\
+router\_intermittent & 0.193 & 0.198 & 4.893 & 5 & False & 0.143 & False & False & 0.149 & False & 0 & False \\
+\bottomrule
+\end{tabular}
+\end{table}

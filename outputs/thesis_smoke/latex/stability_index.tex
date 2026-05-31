@@ -1,0 +1,21 @@
+\begin{table}[h]
+\centering
+\caption{Stability Index}
+\label{tab:stability_index}
+\begin{tabular}{lrrrrrr}
+\toprule
+model\_name & mean\_rmse & cv\_rmse & rank\_std & accuracy\_score & robustness\_score & stability\_index \\
+\midrule
+croston\_sba & 380.532 & 0.008 & 0.0 & 0.731 & 0.997 & 0.864 \\
+ensemble & 247.975 & 0.029 & 0.535 & 0.956 & 0.712 & 0.834 \\
+random\_forest & 222.117 & 0.114 & 0.0 & 1.0 & 0.668 & 0.834 \\
+quantile\_gbm & 245.06 & 0.02 & 0.951 & 0.961 & 0.568 & 0.764 \\
+seasonal\_naive & 322.562 & 0.007 & 0.756 & 0.83 & 0.689 & 0.759 \\
+gradient\_boosting & 253.425 & 0.012 & 1.069 & 0.947 & 0.543 & 0.745 \\
+theta & 287.31 & 0.052 & 0.787 & 0.889 & 0.537 & 0.713 \\
+elastic\_net & 269.14 & 0.084 & 0.951 & 0.92 & 0.369 & 0.645 \\
+naive\_drift & 811.272 & 0.023 & 0.0 & 0.0 & 0.949 & 0.475 \\
+lightgbm & 283.943 & 0.168 & 1.215 & 0.895 & 0.0 & 0.448 \\
+\bottomrule
+\end{tabular}
+\end{table}

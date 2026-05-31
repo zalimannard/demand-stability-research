@@ -1,0 +1,7 @@
+{
+  "source_name": "synthetic",
+  "n_rows": 1920,
+  "n_series": 8,
+  "date_min": "2021-01-01",
+  "date_max": "2021-08-28"
+}
