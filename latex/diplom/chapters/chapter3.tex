@@ -235,7 +235,7 @@ def _fill_lag_features(self, row, history):
 основном анализе бьют по тренировочной части ряда, тогда как отдельный анализ
 восстановления (\textit{src/stability/recovery.py}) через
 \textit{apply\_shock\_to\_window} применяет шок к самому окну прогноза и строит
-кривую затухания ошибки с метрикой времени полувосстановления (подробности и
+кривую затухания ошибки с метрикой шага восстановления (подробности и
 числа --- см. главу~4).
 
 Поскольку каждый сценарий устойчивости --- это независимый полный бэктест, они
@@ -319,8 +319,8 @@ git-коммита. Во-вторых, рядом с результатами с
 (\textit{diebold\_mariano}, \textit{wilcoxon}, \textit{friedman\_ranks},
 \textit{power\_analysis.json}, \textit{bootstrap\_rmse} и
 \textit{bootstrap\_mae}), вероятностные диагностики (\textit{quantile\_pinball},
-\textit{conformal\_intervals.json}, \textit{crps.json}), таблицы режимов и
-дрейфа (\textit{markov\_regimes}, \textit{structural\_breaks},
+\textit{conformal\_intervals.json}, \textit{crps.json}), таблицы структурных
+сдвигов и дрейфа (\textit{structural\_breaks},
 \textit{drift\_report}), реконсиляции MinT, восстановления после шоков,
 бизнес-анализов, а также все рисунки (диаграмма критической разницы
 \textit{mcb\_diagram}, тепловая карта устойчивости, кривые восстановления,

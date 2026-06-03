@@ -3,7 +3,7 @@
 Provides:
 
 * :func:`compute_residual_stats` — Ljung-Box autocorrelation, Breusch-Pagan
-  proxy for heteroscedasticity, normality (Shapiro / Jarque-Bera) and basic
+  proxy for heteroscedasticity, normality (Jarque-Bera) and basic
   moments per model.
 * :func:`plot_residual_diagnostics` — 4-in-1 figure (residuals vs time,
   ACF, Q-Q plot, residual vs prediction) per model.

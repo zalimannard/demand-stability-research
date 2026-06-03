@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
@@ -89,6 +91,3 @@ def test_unknown_aggregation_level_raises() -> None:
 def test_aggregation_cols_coverage() -> None:
     expected_levels = {"item_store", "dept_store", "cat_store", "store", "dept", "cat", "state"}
     assert set(AGGREGATION_COLS.keys()) == expected_levels
-
-
-from pathlib import Path

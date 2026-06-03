@@ -37,7 +37,8 @@ class TuningResult:
 def _sample_params(spec: dict[str, list], rng: np.random.Generator) -> dict[str, Any]:
     sampled: dict[str, Any] = {}
     for name, values in spec.items():
-        sampled[name] = rng.choice(values).item() if hasattr(rng.choice(values), "item") else rng.choice(values)
+        drawn = rng.choice(values)
+        sampled[name] = drawn.item() if hasattr(drawn, "item") else drawn
     return sampled
 
 

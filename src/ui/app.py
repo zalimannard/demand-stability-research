@@ -108,14 +108,44 @@ class RunBundle:
     feature_importance: pd.DataFrame
 
 
+def _resolve_versioned_run(base: Path) -> Path | None:
+    """Resolve a versioned base dir (e.g. ``outputs/thesis_full``) to its run.
+
+    Mirrors ``scripts/validate_outputs.py::resolve_run_dir``: prefer the
+    ``latest`` symlink, else the newest ``runs/<ts>_<sha>`` sub-directory.
+    Returns ``None`` if ``base`` is not a versioned layout.
+    """
+    latest = base / "latest"
+    if latest.exists():
+        return latest.resolve()
+    runs = base / "runs"
+    if runs.is_dir():
+        candidates = sorted(p for p in runs.iterdir() if p.is_dir())
+        if candidates:
+            return candidates[-1]
+    return None
+
+
 def discover_run_dirs(project_root: Path) -> list[dict[str, str]]:
     outputs_root = project_root / "outputs"
     run_dirs: list[dict[str, str]] = []
     if (outputs_root / "run_config.json").exists():
         run_dirs.append({"label": "outputs", "value": "outputs"})
     for candidate in sorted(outputs_root.iterdir()) if outputs_root.exists() else []:
-        if candidate.is_dir() and (candidate / "run_config.json").exists():
+        if not candidate.is_dir():
+            continue
+        if (candidate / "run_config.json").exists():
             run_dirs.append({"label": candidate.name, "value": str(candidate.relative_to(project_root))})
+            continue
+        # Versioned layout used by the thesis configs:
+        # outputs/<name>/{latest -> runs/<ts>_<sha>, runs/<ts>_<sha>/}.
+        resolved = _resolve_versioned_run(candidate)
+        if resolved is not None and (resolved / "run_config.json").exists():
+            try:
+                value = str(resolved.relative_to(project_root))
+            except ValueError:
+                value = str(resolved)
+            run_dirs.append({"label": candidate.name, "value": value})
     return run_dirs
 
 

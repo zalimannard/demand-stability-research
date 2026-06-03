@@ -42,7 +42,6 @@ class FeatureBuilder:
         self.fourier_orders = int(config["features"].get("fourier_orders", 2))
         self.use_cross_series = bool(config["features"].get("use_cross_series_features", False))
         self.use_time_since_event = bool(config["features"].get("use_time_since_event", False))
-        self.use_log_target = bool(config["features"].get("use_log_target", False))
         self._cache: dict[tuple[int, int, str, str], FeatureArtifacts] = {}
         self._cache_max = 8
 
@@ -128,7 +127,7 @@ class FeatureBuilder:
             "volatility": [column for column in numeric_columns if "volatility" in column or column.startswith("zero_ratio_")],
             "fourier": [column for column in numeric_columns if column.startswith("fourier_")],
             "cross_series": [column for column in numeric_columns if column.startswith("xs_")],
-            "events_time": [column for column in numeric_columns if column.startswith("days_since_") or column.startswith("days_until_")],
+            "events_time": [column for column in numeric_columns if column.startswith("days_since_")],
         }
         feature_columns = categorical_columns + numeric_columns
         artifacts = FeatureArtifacts(

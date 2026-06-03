@@ -66,12 +66,11 @@ def permutation_importance_with_ci(
 def maybe_shap_summary(model, feature_frame: pd.DataFrame, max_display: int = 20) -> pd.DataFrame:
     """Best-effort SHAP — works for tree-based models if ``shap`` is installed."""
     try:
-        import shap  # noqa: F401
+        import shap
     except Exception:
         LOGGER.info("shap not installed — skipping SHAP analysis.")
         return pd.DataFrame()
     try:
-        import shap
         explainer = shap.TreeExplainer(getattr(model, "model", None) or model)
         values = explainer.shap_values(feature_frame)
         importance = np.abs(values).mean(axis=0)

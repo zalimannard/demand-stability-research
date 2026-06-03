@@ -86,7 +86,7 @@ Each config's `models.enabled` list selects which ones run.
 - sensitivity to dropping feature groups;
 - sensitivity to feature noise;
 - synthetic market shocks (level shift / variance shift / supply shock /
-  promo spike / trend break) with recovery curves and a recovery half-life;
+  promo spike / trend break) with recovery curves and a recovery-time metric;
 - calm vs volatile segment comparison.
 
 Computed robustness indicators:
@@ -153,7 +153,7 @@ Recommended thesis-grade run (full M5 `dept_store`):
 .venv/bin/python scripts/run_pipeline.py --config configs/thesis_full.yaml
 ```
 
-Run tests (107 unit tests) and validate the 45 expected artifacts:
+Run tests (110 unit tests + 1 opt-in integration) and validate the 45 expected artifacts:
 
 ```bash
 .venv/bin/python -m pytest

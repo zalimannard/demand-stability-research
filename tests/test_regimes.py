@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from src.evaluation.regimes import break_summary, detect_breaks_binseg, detect_breaks_cusum, fit_markov_regimes
 
@@ -47,5 +48,5 @@ def test_markov_regime_fit_returns_two_states() -> None:
     values = np.concatenate([low, high])
     fit = fit_markov_regimes(values, k_regimes=2)
     if fit is None:
-        return  # statsmodels MarkovRegression occasionally fails to converge.
+        pytest.skip("statsmodels MarkovRegression did not converge on this sample")
     assert fit.regime_probs.shape == (160, 2)

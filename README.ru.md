@@ -30,9 +30,9 @@
 * **Иерархическая реконсиляция (MinT)** — Wickramasuriya, Athanasopoulos,
   Hyndman 2019.
 * **Регимы рынка**: rolling-CV окна + Markov-switching (Hamilton 1989) +
-  CUSUM/binary-segmentation структурные сломы.
+  OLS-CUSUM/binary-segmentation структурные сломы.
 * **Drift detection** (PSI, KS) фич train→test.
-* **Recovery curves**: шок в окне прогноза + per-step RMSE и half-life
+* **Recovery curves**: шок в окне прогноза + per-step RMSE и шаг восстановления
   (число шагов до устойчивого возврата к 110% baseline).
 * **Бизнес-метрики**: cost-aware loss, promo uplift, log-log price
   elasticity, IsolationForest аномалии остатков, cold-start приоры.
@@ -47,7 +47,7 @@ make run CONFIG=configs/thesis_smoke.yaml               # ~10 мин на M5 cat
 make run-thesis                                         # полный thesis_full
 make ui                                                 # дашборд http://127.0.0.1:8000
 make validate                                           # проверить outputs/
-make test                                               # 107 юнит-тестов
+make test                                               # 111 тестов (110 юнит + 1 интеграционный)
 ```
 
 Через Docker:
@@ -76,7 +76,7 @@ configs/       — quick_synthetic, smoke_m5, quick_m5, default, aggregated_m5,
 docs/          — methodology.md, shock_calibration.md
 scripts/       — run_pipeline.py, run_ui.py, validate_outputs.py, serve_model.py,
                  make_presentation.py, bootstrap.sh
-tests/         — 107 юнит-тестов, anti-leakage аудит
+tests/         — 110 юнит-тестов + интеграционный, anti-leakage аудит
 ```
 
 ## Документация по методологии

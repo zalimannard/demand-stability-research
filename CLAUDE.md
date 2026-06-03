@@ -7,11 +7,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Master's thesis research project: demand forecasting stability analysis across volatile market conditions. The pipeline compares **14+** model classes (`seasonal_naive`, `naive_drift`, `elastic_net`, `random_forest`, `gradient_boosting`, `lightgbm`, `quantile_gbm`, `arima`, `ets`, `theta`, `croston`, `croston_sba`, `tsb`, `ensemble` (weighted or NNLS-stacking), plus routing meta-models `router_intermittent` (`IntermittentRouter`) and `router_segment` (`SegmentRouter`), now wired into `build_models`) on M5 Forecasting data or a synthetic fallback. Robustness is probed by:
 
 - **Perturbation scenarios** — seeds, history reduction, feature drops, noise
-- **Synthetic market shocks** — `level_shift`, `variance_shift`, `supply_shock`, `promo_spike`, `trend_break` with **recovery curves** + half-life metric
+- **Synthetic market shocks** — `level_shift`, `variance_shift`, `supply_shock`, `promo_spike`, `trend_break` with **recovery curves** + recovery-time metric
 - **Significance battery** — Diebold-Mariano (HLN-correction), Wilcoxon, Friedman + Nemenyi (with critical-distance diagram and **power analysis**), bootstrap CIs
 - **Probabilistic forecasting** — quantile GBM, **split conformal** prediction with coverage guarantee, **CRPS**, **PIT histogram**, calibration plot
 - **Hierarchical reconciliation** — MinT (Wickramasuriya 2019) at OLS / WLS_struct / WLS_var
-- **Regime analysis** — Markov-switching (Hamilton 1989), CUSUM and binary-segmentation breaks, rolling-CV time-window regimes
+- **Regime analysis** — Markov-switching (Hamilton 1989), OLS-CUSUM and binary-segmentation breaks, rolling-CV time-window regimes
 - **Drift detection** — PSI + Kolmogorov-Smirnov on train→test feature distributions
 - **Volatility-quantile sensitivity sweep**
 - **Cross-horizon stability** — same backtester at h ∈ {7, 14, 28} and rank evolution
@@ -39,7 +39,7 @@ Outputs are auto-versioned (`outputs/runs/<ts>_<sha7>/` + `outputs/latest` symli
 .venv/bin/python scripts/run_pipeline.py --config configs/thesis_full.yaml      # ★★ recommended for thesis (full M5 dept_store)
 .venv/bin/python scripts/run_pipeline.py --config configs/full_m5.yaml          # heaviest run
 
-# Run tests (107 unit tests + 1 opt-in integration)
+# Run tests (110 unit tests + 1 opt-in integration; 111 collected across 28 modules)
 .venv/bin/python -m pytest                          # all unit + integration
 .venv/bin/python -m pytest tests/ -m "not integration"  # unit only (faster)
 .venv/bin/python -m pytest tests/test_smoke.py
@@ -101,7 +101,7 @@ configs/*.yaml → load_config() → pipeline.py (main)
 - **`src/evaluation/probabilistic.py`** — `split_conformal_intervals`, `evaluate_conformal_intervals`, `crps_quantile`, `crps_sample`, `pit_values`, `plot_pit_histogram`
 - **`src/evaluation/diagnostics.py`** — Ljung-Box, **proper Breusch-Pagan** (statsmodels `het_breuschpagan`), Jarque-Bera, 4-quadrant residual figure, quantile calibration plot
 - **`src/evaluation/volatility.py`** — series-CV ↔ RMSE Spearman, time-window regimes via rolling-CV `transform`, STL decomposition
-- **`src/evaluation/regimes.py`** — Markov-switching (`MarkovRegression`) regimes with smoothed probabilities, `regime_error_breakdown` (forecast RMSE by origin volatility regime), CUSUM (Kolmogorov 5% boundary) and binary-segmentation break detection
+- **`src/evaluation/regimes.py`** — Markov-switching (`MarkovRegression`) regimes with smoothed probabilities, `regime_error_breakdown` (forecast RMSE by origin volatility regime), OLS-CUSUM (Kolmogorov 5% boundary) and binary-segmentation break detection
 - **`src/evaluation/drift.py`** — PSI + KS for train→test feature drift with severity labels
 - **`src/evaluation/multi_horizon.py`** — `run_horizon_sweep` (per-horizon configs propagate to statistical models) → rank evolution across h ∈ {7,14,28}
 - **`src/evaluation/stability_index.py`** — `evaluate_practical_stability` (formal §1 criterion) + `composite_stability_index` (accuracy × robustness)
@@ -109,13 +109,13 @@ configs/*.yaml → load_config() → pipeline.py (main)
 - **`src/evaluation/business.py`** — cost-aware loss, promo uplift, log-log price elasticity, IsolationForest anomalies, cold-start priors
 - **`src/evaluation/importance.py`** — permutation importance with a 95% CI (normal approx over repeats), best-effort SHAP, Friedman power analysis
 - **`src/evaluation/external_baselines.py`** — published M5-leaderboard numbers + auto-comparator
-- **`src/evaluation/plotting_style.py`** — `use_thesis_style()` with Wong-7 colorblind-safe palette
+- **`src/evaluation/plotting_style.py`** — `use_thesis_style()` with Wong colorblind-safe palette (8 colours incl. black)
 - **`src/evaluation/latex_export.py`** — `dataframe_to_latex` + `export_thesis_tables` for booktabs LaTeX export
 - **`src/evaluation/reporting.py`** — bilingual structured `write_report()` (17 sections, RU/EN, executive summary, captions, deltas)
 - **`src/features/builder.py`** — `FeatureBuilder` with **memoised** lag/rolling/calendar/price/volatility/Fourier/cross-series/time-since-event features
-- **`src/stability/analyzer.py`** — `StabilityAnalyzer` with **parallel** scenarios (joblib threads) + per-scenario predictions checkpoints
+- **`src/stability/analyzer.py`** — `StabilityAnalyzer` with **parallel** scenarios (joblib/loky processes) + per-scenario predictions checkpoints
 - **`src/stability/shocks.py`** — synthetic market-shock injectors with consistent `magnitude` semantics + explicit `zero_fraction` for supply shock; `apply_shock_to_window` perturbs the forecast window for the recovery experiment
-- **`src/stability/recovery.py`** — `evaluate_recovery` (shock in the forecast window, one-step-ahead with realised feedback), per-step RMSE, sustained-recovery half-life, recovery-curve plot
+- **`src/stability/recovery.py`** — `evaluate_recovery` (shock in the forecast window, one-step-ahead with realised feedback), per-step RMSE, sustained-recovery time, recovery-curve plot
 - **`src/stability/sensitivity.py`** — volatility-quantile sweep (q ∈ {0.5, 0.6, 0.7, 0.8})
 - **`src/models/base.py`** — `ForecastModel` ABC
 - **`src/models/baselines.py`** — `SeasonalNaiveModel`, `NaiveDriftModel`
@@ -174,11 +174,13 @@ Add a new loop in `StabilityAnalyzer.run()` (`src/stability/analyzer.py`) follow
 
 Implement an injector in `src/stability/shocks.py` (signature: `(frame, ShockSpec) -> frame`), register it in `_DISPATCH`, and reference its `kind` in the YAML `stability.shocks` list.
 
-### Output artifacts (45 checked by `scripts/validate_outputs.py`)
+### Output artifacts (the pipeline can produce all of the below; 45 of them are checked by `scripts/validate_outputs.py`)
 
 Tables: `model_comparison`, `stability_summary`, `scenario_stability`, `segment_comparison`, `segment_stability`, `scenario_segment_stability`, `fold_metrics`, **`wrmsse`** (M5-official 1-step scaling), **`m5_benchmarks`**, `diebold_mariano`, `wilcoxon`, `friedman_ranks`, `friedman_summary.json`, **`power_analysis.json`**, **`practical_stability`**, **`stability_index`**, `bootstrap_rmse`, `bootstrap_mae`, `residual_stats`, `volatility_error_corr`, `time_regime_metrics`, `stl_component_rmse`, `feature_importance`, **`permutation_importance`**, `rank_stability`, `quantile_predictions`, `quantile_pinball`, `quantile_interval.json`, **`crps.json`**, **`conformal_intervals.json`**, **`drift_report`**, **`markov_regimes`**, **`regime_error_breakdown`**, **`structural_breaks`**, **`mint_reconciliation`**, **`recovery_half_life`**, **`cost_summary`**, **`promo_uplift`**, **`price_elasticity`**, **`residual_anomalies`**, **`cold_start_priors`**, **`volatility_quantile_sweep`**, **`horizon_ranks`**.
 
 Figures: `fold_rmse`, `error_distribution`, `segment_rmse`, `actual_vs_prediction`, `feature_importance`, `stability_heatmap`, `rank_stability`, `cv_comparison`, `bootstrap_rmse`, `bootstrap_mae`, `mcb_diagram`, `residual_diagnostics`, `volatility_scatter`, `quantile_calibration`, **`pit_histogram`**, **`recovery_curves`**.
+
+> Note: `markov_regimes` and `regime_error_breakdown` are written **only when the Markov-switching fit converges**. On the aggregated `dept_store` thesis run it did not converge, so these two tables are absent there — and they are **not** among the 45 artifacts checked by `validate_outputs.py`.
 
 Top-level: `report.md` + `report.en.md` (bilingual), `run_config.json`, `dataset_summary.json`, **`provenance.json`**, **`timing.json`**, **`data_quality.json`**, `best_hparams.json` (when tuning enabled), `latex/*.tex` (booktabs export), `predictions/*.csv` + `*.parquet`.
 

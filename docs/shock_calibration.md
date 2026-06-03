@@ -69,9 +69,12 @@
 | promo_spike | 0.5 | 0.65 | 0.25 |
 | trend_break | 0.3 | 0.6 | 0.4 |
 
-Эти значения захардкожены в `configs/thesis_full.yaml` и `quick_synthetic.yaml`
-и могут быть переопределены без правки кода — pipeline принимает любые
-значения из YAML.
+Значения для `level_shift`, `variance_shift`, `supply_shock` и `promo_spike`
+заданы в `configs/thesis_full.yaml` — именно эти четыре шока вошли в финальный
+прогон работы. `trend_break` реализован и откалиброван, но в финальный прогон не
+включён. В `configs/quick_synthetic.yaml` для быстрой проверки задан только
+`level_shift`. Любые значения переопределяются из YAML без правки кода — pipeline
+принимает любые значения.
 
 ## Чувствительность
 

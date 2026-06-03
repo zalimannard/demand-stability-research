@@ -95,9 +95,9 @@ def crps_quantile(actual: np.ndarray, quantile_predictions: dict[float, np.ndarr
     """Approximate CRPS from a fixed grid of predicted quantiles.
 
     The quantiles are integrated with the trapezoidal rule against the indicator
-    ``1{actual <= q}`` after a continuity correction (so the CRPS reduces to MAE
-    when only the median is provided). Use a dense grid (e.g. {0.05, 0.1, …,
-    0.95}) for a tight estimate.
+    ``1{actual <= q}``. Pass a dense, multi-level grid (e.g. {0.05, 0.1, …,
+    0.95}) for a tight estimate — a single quantile level integrates to ``0``,
+    so at least two levels are required for a meaningful value.
     """
     if not quantile_predictions:
         return float("nan")
