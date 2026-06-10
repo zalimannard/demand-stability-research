@@ -28,9 +28,13 @@
 \setlength{\parindent}{1.25cm}
 
 % --- Математика -------------------------------------------------------
-\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsmath}
 % Нумерация формул в пределах раздела: (2.1) — первая формула второго раздела.
 \numberwithin{equation}{section}
+% Формулы той же гарнитурой, что и основной текст (клон Times) — единый
+% шрифт по методичке; символы берутся из TeX Gyre Termes Math.
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
 
 % --- Ссылки (черные, без рамок) --------------------------------------
 \usepackage{xcolor}
