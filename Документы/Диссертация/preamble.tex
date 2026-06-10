@@ -1,0 +1,170 @@
+% =====================================================================
+%  Преамбула ВКР (XeLaTeX) — КФУ, ИВМиИТ, КАДиТП.
+%  Оформление по методичке (поля 30/20/15/20 мм, TNR 14 pt, интервал 1.5,
+%  заголовки по центру без выделения, ГОСТ-нумерация рисунков/таблиц/формул).
+%  Базируется на стиле бакалаврской работы автора, адаптировано под методичку.
+%  Компилировать: latexmk -xelatex main.tex
+% =====================================================================
+
+% --- Шрифты и кегль ---------------------------------------------------
+\usepackage{fontspec}
+\usepackage[14pt]{extsizes}
+% Liberation Serif/Mono метрически совместимы с Times New Roman / Courier New.
+\setmainfont{Liberation Serif}
+\setmonofont{Liberation Mono}  % \texttt/\ttfamily с кириллицей (есть глифы)
+\newfontfamily\codefont{Liberation Mono}
+
+% --- Языки ------------------------------------------------------------
+% Русский обязательно вторым — иначе не работают переносы.
+\usepackage[english,russian]{babel}
+
+% --- Поля и интервалы -------------------------------------------------
+\usepackage[left=3cm,top=2cm,right=1.5cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Абзацы -----------------------------------------------------------
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+
+% --- Математика -------------------------------------------------------
+\usepackage{amsmath,amssymb,amsfonts}
+% Нумерация формул в пределах раздела: (2.1) — первая формула второго раздела.
+\numberwithin{equation}{section}
+
+% --- Ссылки (черные, без рамок) --------------------------------------
+\usepackage{xcolor}
+\definecolor{Black}{RGB}{0,0,0}
+\usepackage[unicode,colorlinks,allcolors=Black]{hyperref}
+\urlstyle{rm}
+
+% --- Содержание (tocloft): обычный шрифт, точки-заполнители ----------
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\hfil\normalfont}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsubsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+\renewcommand{\cftsubsubsecpagefont}{\normalfont}
+\renewcommand{\cftdot}{.}
+\renewcommand{\cftdotsep}{1}
+\renewcommand{\cftsecdotsep}{\cftnodots}
+% Названия глав в содержании без отступа, подглавы — с отступом.
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{0.5cm}
+\setlength{\cftsubsubsecindent}{1.0cm}
+
+% --- Заголовки: по центру, обычный шрифт (без bold/italic) -----------
+\usepackage{titlesec}
+\titleformat{\section}[block]{\normalfont\centering}{\thesection.}{0.5em}{}
+\titleformat{\subsection}[block]{\normalfont\centering}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}[block]{\normalfont\centering}{\thesubsubsection.}{0.5em}{}
+% Интервал после заголовка ~12 pt; глава начинается с новой страницы (см. \chapterstar).
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titlespacing*{\subsection}{0pt}{12pt}{0pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{0pt}
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
+
+% Ненумерованные разделы (Введение, Заключение, Список источников) —
+% по центру и с занесением в оглавление.
+\newcommand{\unnumberedchapter}[1]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{#1}%
+  \begin{center}\normalfont #1\end{center}%
+  \vspace{12pt plus 2pt minus 2pt}%
+}
+% Нумерованная глава с новой страницы.
+\let\oldsection\section
+\renewcommand{\section}{\clearpage\oldsection}
+
+% --- Списки -----------------------------------------------------------
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.25cm}
+\setlist[itemize]{label={--}}
+
+% --- Рисунки ----------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\graphicspath{{images/}}
+\usepackage[labelsep=period,figurename=Рисунок,tablename=Таблица]{caption}
+\captionsetup[figure]{justification=centering,singlelinecheck=true,position=below}
+% Подпись таблицы — над таблицей, выровнена по правому краю.
+\captionsetup[table]{justification=raggedleft,singlelinecheck=false,position=above}
+
+% --- Таблицы ----------------------------------------------------------
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{tabularx}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% --- Листинги кода ----------------------------------------------------
+\usepackage{listings}
+\lstset{
+  basicstyle=\codefont\small,
+  breaklines=true,
+  keepspaces=true,
+  columns=fullflexible,
+  frame=single,
+  framerule=0.25pt,
+  numbers=left,
+  numberstyle=\codefont\footnotesize,
+  numbersep=8pt,
+  showstringspaces=false,
+  keywordstyle={},
+  commentstyle={},
+  captionpos=t,
+  tabsize=4,
+  extendedchars=true,
+}
+% Под XeLaTeX кириллица в листингах рендерится нативно моноширинным
+% Unicode-шрифтом (Liberation Mono), поэтому literate-замены (наследие
+% pdfLaTeX) не нужны и приводят к подстановке латинского lmmono.
+
+% --- Список использованных источников --------------------------------
+\addto\captionsrussian{\def\refname{Список использованных источников}}
+
+% --- Микротипографика и переносы -------------------------------------
+\usepackage{lastpage}
+\usepackage{microtype}
+\sloppy
+\clubpenalty=10000
+\widowpenalty=10000
+
+% --- Нумерация страниц: внизу по центру, кегль 12 пт (по методичке) ---
+\usepackage{fancyhdr}
+\fancyhf{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+% plain-страницы (начала разделов и т.п.) — с тем же колонтитулом.
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+% --- Приложения по методичке: «Приложение А» в правом верхнем углу,
+%     своя нумерация таблиц/рисунков (А.1, А.2, ...), страницы приложений
+%     без номеров, в содержании — без номера страницы.
+\newcounter{prilcnt}
+\newcommand{\prilozhenie}[1]{%
+  \clearpage
+  \stepcounter{prilcnt}%
+  \pagestyle{empty}\thispagestyle{empty}%
+  \setcounter{table}{0}\setcounter{figure}{0}%
+  \renewcommand{\thetable}{\russianletter{\value{prilcnt}}.\arabic{table}}%
+  \renewcommand{\thefigure}{\russianletter{\value{prilcnt}}.\arabic{figure}}%
+  \begin{flushright}\normalfont Приложение~\russianletter{\value{prilcnt}}\end{flushright}%
+  \begin{center}\normalfont #1\end{center}%
+  \addtocontents{toc}{\protect\contentsline{section}{Приложение~\russianletter{\value{prilcnt}}. #1}{}{}}%
+  \vspace{6pt}%
+}
+% Русские буквы для приложений (без Е,З,Й,О,Ч,Ь,Ы,Ъ по методичке/ГОСТ).
+\newcommand{\russianletter}[1]{%
+  \ifcase#1\or А\or Б\or В\or Г\or Д\or Е\or Ж\or И\or К\or Л\or М\or Н\or П\or Р\or С\or Т\or У\or Ф\or Х\or Ц\or Ш\or Щ\or Э\or Ю\or Я\fi}

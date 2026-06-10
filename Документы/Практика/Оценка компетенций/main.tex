@@ -1,0 +1,115 @@
+% Оценка руководителем практики сформированности компетенций — бланк КФУ.
+% Компетенции: ОПК-3, ОПК-5, ПК-5. Сборка: xelatex main.tex
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Liberation Serif} % метрически совместим с Times New Roman
+\usepackage[english,russian]{babel}
+\usepackage[left=2.5cm,right=1.5cm,top=1.2cm,bottom=0.8cm]{geometry}
+\usepackage{array}
+\usepackage[normalem]{ulem}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.0}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{N}[1]{>{\raggedright\arraybackslash}m{#1}} % влево + вертикальный центр
+\setlength{\extrarowheight}{3pt}
+
+\newcommand{\fld}[1]{\uline{#1}}
+
+\begin{document}
+\raggedright
+
+\begin{center}
+\textbf{Оценка руководителем практики от КФУ сформированности компетенций,
+приобретённых обучающимся во время прохождения практики по получению
+профессиональных умений и опыта профессиональной деятельности
+(производственная практика (научно-исследовательская работа))}
+\end{center}
+
+\vspace{0.4em}
+
+\textbf{ФИО обучающегося:} \fld{Колесников Дмитрий Александрович}
+
+\smallskip
+\textbf{Факультет:} \fld{Институт вычислительной математики и информационных технологий}
+
+\smallskip
+\textbf{Направление подготовки:} \fld{38.04.05 Бизнес-информатика}
+
+\smallskip
+\textbf{Профиль подготовки:} \fld{Цифровые технологии в бизнесе}
+
+\smallskip
+\textbf{Курс:} \fld{2}
+
+\smallskip
+\textbf{Форма обучения:} \fld{очное}
+
+\smallskip
+\textbf{Группа:} \fld{09-405}
+
+\smallskip
+\textbf{Отзыв руководителя практики от КФУ:}
+
+\vspace{0.4em}
+\begingroup
+\normalsize
+\linespread{1.0}\selectfont
+\setlength{\extrarowheight}{2pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{center}
+\begin{tabular}{|N{8.0cm}|M{4.7cm}|M{2.7cm}|}
+\hline
+\multicolumn{1}{|M{8.0cm}|}{\textbf{Код и наименование компетенции}} &
+\multicolumn{1}{M{4.7cm}|}{\textbf{Уровень сформированности компетенции (нужное подчеркнуть)}} &
+\multicolumn{1}{M{2.7cm}|}{\textbf{Оценка руководителя практики от КФУ}} \tabularnewline
+\hline
+\textbf{ОПК-3} \enspace Способен принимать решения, осуществлять стратегическое
+планирование и прогнозирование в профессиональной деятельности с использованием
+современных методов и программного инструментария сбора, обработки и анализа
+данных, интеллектуального оборудования и систем искусственного интеллекта &
+\shortstack{Высокий\\ Средний\\ Низкий\\ Ниже порогового уровня} & \tabularnewline
+\hline
+\textbf{ОПК-5} \enspace Способен проводить исследования, организовывать
+самостоятельную и коллективную научно-исследовательскую, проектную и
+учебно-профессиональную деятельность для поиска, выработки и применения новых
+решений в области информационно-коммуникационных технологий &
+\shortstack{Высокий\\ Средний\\ Низкий\\ Ниже порогового уровня} & \tabularnewline
+\hline
+\textbf{ПК-5} \enspace Способен использовать современные методы и программный
+инструментарий сбора, обработки и анализа данных для осуществления принятия
+решений, стратегического планирования и прогнозирования в профессиональной
+деятельности &
+\shortstack{Высокий\\ Средний\\ Низкий\\ Ниже порогового уровня} & \tabularnewline
+\hline
+\end{tabular}
+\end{center}
+\endgroup
+
+\vspace{0.5em}
+Оценка руководителя практики от КФУ:\\[4pt]
+За прохождение практики в соответствии\\
+\makebox[6.2cm][l]{с индивидуальным заданием}\underline{\strut\makebox[5cm]{}}\\[5pt]
+\makebox[6.2cm][l]{За отчёт по практике}\underline{\strut\makebox[5cm]{}}\\[5pt]
+\makebox[6.2cm][l]{Итоговая оценка по практике}\underline{\strut\makebox[5cm]{}}
+
+\vspace{0.4em}
+Руководители практики от КФУ:\\[0.4em]
+\begin{minipage}[b]{10.5cm}
+\raggedright
+\uline{К.ф.-м.н., доцент кафедры анализа данных и технологий программирования Чебакова В.Ю.}\\[1pt]
+\makebox[\linewidth]{\scriptsize\itshape (должность, ФИО)}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{4cm}
+\centering
+\underline{\strut\makebox[4cm]{}}\\[1pt]
+{\scriptsize\itshape (подпись)}
+\end{minipage}
+
+\end{document}

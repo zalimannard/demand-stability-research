@@ -1,0 +1,123 @@
+% Дневник практики — бланк КФУ (формат как в оригинале), содержание по теме
+% магистерской диссертации. Сборка: xelatex main.tex
+\documentclass[14pt,a4paper]{extarticle}
+
+\usepackage{fontspec}
+\setmainfont{Liberation Serif} % метрически совместим с Times New Roman
+\usepackage[english,russian]{babel}
+\usepackage[left=3cm,right=1.5cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{array}
+\usepackage[normalem]{ulem}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\setlength{\extrarowheight}{2pt}
+
+\newcommand{\fld}[1]{\uline{#1}}
+
+% Поле бланка фикс. ширины: текст по центру на линии + мелкое пояснение по центру под ней
+\newcommand{\sigcol}[3]{% #1 ширина, #2 текст на линии (или пусто), #3 пояснение
+  \begin{tabular}[t]{@{}c@{}}
+  \underline{\strut\makebox[#1]{#2}}\\[1pt]
+  \makebox[#1]{\scriptsize #3}
+  \end{tabular}}
+
+\begin{document}
+\raggedright
+
+% ======================= ТИТУЛЬНЫЙ ЛИСТ =================================
+% Шапка титула — 12pt (остальной документ 14pt)
+{\fontsize{12}{14.4}\selectfont
+\begin{center}
+Министерство науки и высшего образования Российской Федерации
+
+\vspace{0.8em}
+Федеральное государственное автономное образовательное\\
+учреждение высшего образования\\
+КАЗАНСКИЙ (ПРИВОЛЖСКИЙ) ФЕДЕРАЛЬНЫЙ УНИВЕРСИТЕТ
+
+\vspace{0.8em}
+Институт вычислительной математики и информационных технологий
+\end{center}
+
+\vspace{5em}
+\begin{center}
+ДНЕВНИК\\[0.4em]
+ПРОИЗВОДСТВЕННОЙ ПРАКТИКИ (НАУЧНО-ИССЛЕДОВАТЕЛЬСКАЯ РАБОТА)
+\end{center}
+\par}
+
+\vspace{5em}
+Обучающийся:\\[0.6em]
+\sigcol{7cm}{Колесников Д.А., группа 09-405}{(Ф.И.О., группа)} \hfill
+\sigcol{4cm}{}{(подпись)}
+
+\vspace{2.5em}
+Дата начала практики «\fld{25}» \fld{февраля 2026}~г.\\[0.6em]
+Дата окончания практики «\fld{05}» \fld{июня 2026}~г.
+
+\vspace{3em}
+Руководитель практики от кафедры:\\[1em]
+\sigcol{7cm}{доцент Чебакова В.Ю.}{(Ф.И.О.)} \hfill
+\sigcol{4cm}{}{(подпись)}
+
+\vfill
+\begin{center}
+Казань -- 2026 г.
+\end{center}
+
+\newpage
+
+% ======================= СТРАНИЦА С ТАБЛИЦЕЙ ============================
+\begin{center}
+Дневник прохождения производственной практики\\
+(научно-исследовательская работа)
+\end{center}
+
+\vspace{1em}
+Колесников Дмитрий Александрович, группа 09-405
+
+\smallskip
+Место прохождения практики \fld{Институт вычислительной математики и
+информационных технологий, кафедра анализа данных и технологий программирования,
+г.~Казань, ул.~Кремлёвская д.~35}
+
+\vspace{1.2em}
+\begin{center}
+\begin{tabular}{|L{2.7cm}|L{8.9cm}|L{3.5cm}|}
+\hline
+\multicolumn{1}{|M{2.7cm}|}{\rule{0pt}{2.6ex}Дата} &
+\multicolumn{1}{M{8.9cm}|}{Содержание выполненной работы} &
+\multicolumn{1}{M{3.5cm}|}{Примечания, подпись руководителя практики от профильной организации} \tabularnewline
+\hline
+25.02.26 -- 06.03.26 & Изучение предметной области и обзор классов моделей прогнозирования спроса & \tabularnewline
+\hline
+09.03.26 -- 15.03.26 & Изучение метрик качества прогноза и подходов к оценке устойчивости & \tabularnewline
+\hline
+16.03.26 -- 31.03.26 & Разработка методики анализа устойчивости и сводного индекса & \tabularnewline
+\hline
+01.04.26 -- 15.04.26 & Реализация конвейера: данные M5, признаки, бэктестинг & \tabularnewline
+\hline
+16.04.26 -- 30.04.26 & Реализация анализа устойчивости, шоков и восстановления & \tabularnewline
+\hline
+01.05.26 -- 18.05.26 & Вычислительный эксперимент на данных M5; тесты значимости & \tabularnewline
+\hline
+19.05.26 -- 25.05.26 & Обзор литературы для магистерской работы & \tabularnewline
+\hline
+26.05.26 -- 04.06.26 & Оформление результатов и подготовка отчёта & \tabularnewline
+\hline
+05.06.2026 & Сдача отчёта & \tabularnewline
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{1.5em}
+\underline{\strut\makebox[5cm]{}} / \underline{\strut\makebox[3.5cm]{Чебакова В.Ю.}} /\\[1pt]
+{\scriptsize (Ф.И.О.)\hspace{2cm}Подпись руководителя практики от организации}
+
+\end{document}
