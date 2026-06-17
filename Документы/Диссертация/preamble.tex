@@ -53,11 +53,24 @@
 \renewcommand{\cftsubsubsecpagefont}{\normalfont}
 \renewcommand{\cftdot}{.}
 \renewcommand{\cftdotsep}{1}
-\renewcommand{\cftsecdotsep}{\cftnodots}
+% Отточие (точки-заполнители) у ВСЕХ уровней, включая главы/разделы и
+% ненумерованные пункты (Введение, Заключение, Список, Приложение).
+% Лидер раздела делаем идентичным лидеру подраздела, чтобы точки были
+% одинаковой плотности/насыщенности на всех уровнях (а не жирнее у разделов).
+\renewcommand{\cftsecleader}{\cftsubsecleader}
+% Точка после номера раздела в Содержании — как в заголовках основного текста
+% (titlesec даёт «1.», «1.1.»), чтобы Содержание и текст были единообразны.
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\renewcommand{\cftsubsubsecaftersnum}{.}
 % Названия глав в содержании без отступа, подглавы — с отступом.
 \setlength{\cftsecindent}{0pt}
 \setlength{\cftsubsecindent}{0.5cm}
 \setlength{\cftsubsubsecindent}{1.0cm}
+% Равномерные интервалы между пунктами Содержания: убираем крупный отбой
+% перед пунктами-разделами (Введение, главы, Заключение, Список, Приложение),
+% оставляя лишь лёгкую визуальную группировку.
+\setlength{\cftbeforesecskip}{3pt}
 
 % --- Заголовки: по центру, обычный шрифт (без bold/italic) -----------
 \usepackage{titlesec}
@@ -91,6 +104,7 @@
 
 % --- Рисунки ----------------------------------------------------------
 \usepackage{graphicx}
+\usepackage{pdfpages}  % вшивание готового PDF-титула (шаблон секретаря ГЭК)
 \usepackage{float}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
@@ -154,19 +168,27 @@
   \renewcommand{\headrulewidth}{0pt}}
 
 % --- Приложения по методичке: «Приложение А» в правом верхнем углу,
-%     своя нумерация таблиц/рисунков (А.1, А.2, ...), страницы приложений
-%     без номеров, в содержании — без номера страницы.
+%     своя нумерация таблиц/рисунков (А.1, А.2, ...). Страницы приложений
+%     нумеруются в общем сквозном порядке (по требованию рецензента);
+%     в Содержании приложения по отдельности не перечисляются — даётся
+%     только один пункт «Приложение» последним в оглавлении.
 \newcounter{prilcnt}
 \newcommand{\prilozhenie}[1]{%
   \clearpage
   \stepcounter{prilcnt}%
-  \pagestyle{empty}\thispagestyle{empty}%
+  % Единственный пункт «Приложение» последним в Содержании — БЕЗ отточия и
+  % БЕЗ номера страницы, ровно как в самой методичке (там «Приложения» в
+  % Содержании даны голым словом). Страницы приложений при этом идут в общей
+  % сквозной нумерации (требование секретаря ГЭК).
+  \ifnum\value{prilcnt}=1\relax
+    \addtocontents{toc}{\protect\renewcommand{\protect\cftsecleader}{\protect\hfill}}%
+    \addtocontents{toc}{\protect\contentsline{section}{Приложение}{}{}}%
+  \fi
   \setcounter{table}{0}\setcounter{figure}{0}%
   \renewcommand{\thetable}{\russianletter{\value{prilcnt}}.\arabic{table}}%
   \renewcommand{\thefigure}{\russianletter{\value{prilcnt}}.\arabic{figure}}%
   \begin{flushright}\normalfont Приложение~\russianletter{\value{prilcnt}}\end{flushright}%
   \begin{center}\normalfont #1\end{center}%
-  \addtocontents{toc}{\protect\contentsline{section}{Приложение~\russianletter{\value{prilcnt}}. #1}{}{}}%
   \vspace{6pt}%
 }
 % Русские буквы для приложений (без Е,З,Й,О,Ч,Ь,Ы,Ъ по методичке/ГОСТ).
